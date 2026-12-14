@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Brief — Monday, 14 December 2026</title>
+<style>
+  /* New York Times–inspired: white background, serif headlines, hairline rules,
+     sans-serif labels, minimal color. */
+  :root {
+    --bg: #ffffff;
+    --text: #121212;        /* near-black body */
+    --muted: #666666;       /* bylines / meta */
+    --faint: #999999;
+    --rule: #e2e2e2;        /* hairline dividers */
+    --rule-strong: #121212; /* section top rules */
+    --link: #326891;        /* NYT link blue, used sparingly */
+    --official: #9a6a00;    /* restrained gold-brown */
+    --wire: #326891;
+    --analysis: #6a4c93;
+    --serif: Georgia, "Times New Roman", "Times", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--serif); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 90px; }
+
+  /* Masthead — centered serif wordmark with black rules above/below. */
+  header.masthead { background: var(--bg); border-bottom: 1px solid var(--text);
+    padding: 14px 24px 0; }
+  .masthead-inner { max-width: 960px; margin: 0 auto; }
+  .brand { text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--text);
+    margin-bottom: 8px; }
+  .brand .kicker { font-family: var(--sans); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .brand h1 { font-family: var(--serif); font-weight: 700; margin: 4px 0 2px;
+    font-size: 40px; letter-spacing: -.01em; line-height: 1.05; }
+  .brand .date { font-family: var(--sans); color: var(--muted); font-size: 12.5px;
+    letter-spacing: .02em; }
+  .nav { display: flex; gap: 20px; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    padding: 8px 0 10px; }
+  .nav a { color: var(--text); font-weight: 600; }
+  .nav a:hover { color: var(--link); }
+
+  /* Links-only / status banner — quiet, italic serif. */
+  .banner { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: 10px 0; margin: 18px 0 6px; color: var(--muted); font-size: 14px;
+    font-style: italic; }
+
+  /* Executive summary — a boxed "lede" with a sans label. */
+  .exec { border: 1px solid var(--text); padding: 22px 24px; margin: 24px 0 8px; }
+  .exec h2 { font-family: var(--sans); margin: 0 0 10px; font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700; }
+  .exec p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; }
+  .exec p:last-child { margin-bottom: 0; }
+  .exec .ir { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px; }
+  .exec .ir h3 { font-family: var(--sans); margin: 0 0 6px; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--analysis); font-weight: 700; }
+  .exec .ir p { font-size: 16px; }
+
+  /* Section fronts — serif head with a strong black rule above (NYT section style). */
+  section.topic { margin: 34px 0 0; }
+  .section-head { border-top: 2px solid var(--rule-strong); padding-top: 8px; margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 10px; }
+  .section-head h2 { font-family: var(--serif); margin: 0; font-size: 22px; font-weight: 700;
+    letter-spacing: -.01em; }
+  .section-head .count { font-family: var(--sans); color: var(--faint); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em; }
+  .section-brief { font-style: italic; color: #333; padding: 6px 0 2px; margin: 6px 0;
+    font-size: 15px; border-left: 3px solid var(--rule-strong); padding-left: 12px; }
+
+  /* Story cards — serif headline, hairline divider, sans meta. */
+  .card { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .card:last-child { border-bottom: none; }
+  .card h3 { font-family: var(--serif); margin: 0 0 5px; font-size: 20px; font-weight: 700;
+    line-height: 1.25; letter-spacing: -.005em; }
+  .card h3 a { color: var(--text); }
+  .card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .card .ai { margin: 4px 0 6px; font-size: 15px; color: #333; line-height: 1.5; }
+  .card .excerpt { margin: 4px 0 6px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-family: var(--sans); font-size: 12px; margin-top: 5px; color: var(--faint); }
+
+  /* Tier labels — small uppercase sans, a dot of color, no boxes. */
+  .badge { font-family: var(--sans); font-size: 10.5px; letter-spacing: .07em;
+    text-transform: uppercase; font-weight: 700; display: inline-flex; align-items: center; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block; margin-right: 5px; background: currentColor; }
+  .badge.official { color: var(--official); }
+  .badge.wire { color: var(--wire); }
+  .badge.analysis { color: var(--analysis); }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--sans); }
+  .sources a { color: var(--muted); }
+  .sources a:hover { color: var(--link); text-decoration: underline; }
+  .sources a::after { content: "·"; margin-left: 6px; color: var(--faint); }
+  .sources a:last-child::after { content: ""; }
+
+  /* Country watch — bordered cards with serif titles. */
+  .country-group { margin-top: 30px; }
+  .country-group > h2 { font-family: var(--sans); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700;
+    border-bottom: 1px solid var(--rule-strong); padding-bottom: 6px; }
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px; margin-top: 14px; }
+  .country-card { border: 1px solid var(--rule); padding: 14px 16px; }
+  .country-card h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .country-card ul { margin: 0; padding: 0; list-style: none; }
+  .country-card li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 15px;
+    line-height: 1.35; }
+  .country-card li:first-child { border-top: none; }
+  .country-card li a { color: var(--text); }
+  .country-card li a:hover { text-decoration: underline; }
+
+  /* Archive + table of contents. */
+  .archive-list { list-style: none; padding: 0; margin: 22px 0; }
+  .archive-list li { padding: 14px 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--serif); font-size: 19px; }
+  .archive-list li a:hover { text-decoration: underline; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 4px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+  .toc a { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    font-weight: 600; }
+  .toc a:hover { color: var(--link); }
+
+  footer.foot { font-family: var(--sans); color: var(--faint); font-size: 11.5px; margin-top: 56px;
+    padding-top: 18px; border-top: 1px solid var(--rule); line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 30px; }
+    .exec p { font-size: 16px; }
+    .card h3 { font-size: 18px; }
+    .country-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="kicker">Diplomat Daily Briefing</span>
+      <h1>Today's Brief</h1>
+      <span class="date">Monday, 14 December 2026 · 236 articles across 225 stories</span>
+    </div>
+    <nav class="nav">
+  <a href="../index.html">Dashboard</a>
+  <a href="../archive.html">Archive</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="banner">AI summaries unavailable (401 Invalid bearer token (request_id: req_011Ci2T8dMJNGXviAjNRM93q, path: /v1/messages, type: authentication_error)) — showing links only.</div>
+
+
+  <h2 id="country-watch" style="margin-top:24px;font-size:20px;border-bottom:2px solid var(--rule-strong);padding-bottom:6px;">Country Profiles</h2>
+  <section class="topic" id="ctry-switzerland">
+  <div class="section-head">
+    <h2>Switzerland</h2>
+    <span class="count">4 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261214/swiss-petrol-prices-fall-to-lowest-level-in-months" target="_blank" rel="noopener">Swiss petrol prices fall to lowest level in months</a></h3>
+  <p class="excerpt">After a steady increase in prices over recent months, motorists in Switzerland are finally getting some relief at the petrol pumps.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261214/swiss-petrol-prices-fall-to-lowest-level-in-months" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:48 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261214/listed-all-the-changes-to-expect-in-switzerland-in-2027" target="_blank" rel="noopener">LISTED: All the changes to expect in Switzerland in 2027</a></h3>
+  <p class="excerpt">The new year 2027 will bring a number of changes to life in Switzerland - more so in some months than in others. Here&#39;s an overview of what&#39;s ahead.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261214/listed-all-the-changes-to-expect-in-switzerland-in-2027" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261214/why-are-some-swiss-car-number-plates-sold-for-hundreds-of-thousands-of-francs" target="_blank" rel="noopener">Why are some Swiss car number plates sold for hundreds of thousands of francs?</a></h3>
+  <p class="excerpt">When you buy or register your car in Switzerland, you can expect to pay between 50 and 100 francs for this process - depending on the canton where you live. But some people don&#39;t mind paying much, much more.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261214/why-are-some-swiss-car-number-plates-sold-for-hundreds-of-thousands-of-francs" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 12:23 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261214/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-263" target="_blank" rel="noopener">Today in Switzerland: A roundup of the latest news on Monday</a></h3>
+  <p class="excerpt">France agrees to co-pay for crossings of Lake Geneva in 2027; Zurich schools to be equipped with air conditioning by summer; plus more Swiss news in our roundup this Monday.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261214/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-263" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 08:28 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_kingdom">
+  <div class="section-head">
+    <h2>United Kingdom</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations: UK statement at the UN Security Council</a></h3>
+  <p class="excerpt">Statement by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, at the UN Security Council meeting on Ukraine.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 16:33 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/speeches/uk-statement-for-the-interactive-dialogue-on-the-high-commissioners-oral-update-on-ukraine" target="_blank" rel="noopener">UK Statement for the Interactive Dialogue on the High Commissioner’s Oral Update on Ukraine</a></h3>
+  <p class="excerpt">UK Statement for the Interactive Dialogue on the High Commissioner’s Oral Update on the human rights situation in Ukraine. Delivered by the UK&#39;s Human Rights Ambassador, Eleanor Sanders.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/speeches/uk-statement-for-the-interactive-dialogue-on-the-high-commissioners-oral-update-on-ukraine" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:25 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave" target="_blank" rel="noopener">New UK Special Representative for Syria appointed: Rosy Cave</a></h3>
+  <p class="excerpt">Rosy Cave has been appointed the UK’s Special Representative for Syria, and will take up the role in January 2027, succeeding Ann Snow.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 12:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy" target="_blank" rel="noopener">BP announces $3.6bn deal to exit North Sea after more than 60 years</a></h3>
+  <p class="excerpt">Oil company says it expects to close transaction with UK-based Serica Energy by end of next yearNils Pratley: The question for Burnham after BP’s exit: how many barrels do you want from the North Sea?BP will leave the North Sea oil basin after six decades working in UK waters after striking a multimillion-pound deal to sell off its oil and gas fields.It will sell its North Sea business to a smaller British rival, Serica Energy, for as much as $3.6bn (£2.7bn) as part of a major overhaul of the 117-year-old company. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+      <a href="https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a></h3>
+  <p class="excerpt">PM hopes to finalise deal on set of international safeguards when UK hosts G20 meeting next yearG20 summit – live updatesAndy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement.He will meet the Chinese president, Xi Jinping, for talks later on Monday, having earlier said it was “crucial” that Beijing was onboard with any international accord. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckn90ww23xg9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK electric vehicle sales target to be cut by government</a></h3>
+  <p class="excerpt">New petrol or diesel cars are due to be phased out by 2030 and by 2035 all new cars must be zero emission.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckn90ww23xg9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says" target="_blank" rel="noopener">UK has new plans to defend itself and Nato from Russian attack, defence chief says</a></h3>
+  <p class="excerpt">Sir Rich Knighton reveals ‘war-fighting readiness’ plans as it emerges Kremlin hackers had tried to attack British electricity networkBritain’s military has developed fresh war plans to defend the country and Nato from a Russian attack, the head of the armed forces has said, as it emerged Kremlin hackers had targeted the UK’s electricity network last summer.Sir Rich Knighton said the “price of peace is increasing” and argued that the UK could only deter a future conflict by showing leadership in Nato and generating “war-fighting readiness” across the British military. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Some UK defence capabilities will soon be at lowest point, military chief warns</a></h3>
+  <p class="excerpt">Air Chief Marshall Sir Richard Knighton said there would be &#34;gaps&#34; as old equipment was retired and replacements were not ready to be deployed.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:37 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_states">
+  <div class="section-head">
+    <h2>United States</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates" target="_blank" rel="noopener">‘We are devastated’: Texas plaintiffs in Ten Commandments in schools case condemn US supreme court decision – live</a></h3>
+  <p class="excerpt">The court denied a request to review the Texas cases, despite a 1980 supreme court ruling that struck down a similar law in KentuckyUS supreme court won’t hear case on Ten Commandments in public schoolsSign up for the Breaking News US emailIvanka Trump, Donald Trump’s eldest daughter, said this morning that she was not interested in becoming the next US ambassador to the United Nations after the president publicly floated her for the role.“I’m deeply touched by the President’s kind words and grateful for the confidence he has always placed in me,” she wrote on X on Sunday. “While honored by hi</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+      <a href="https://english.elpais.com/usa/2026-12-14/us-supreme-court-upholds-requirement-to-display-the-ten-commandments-in-public-schools.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:56 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html" target="_blank" rel="noopener">Earthquake in Northwest China Kills at Least 62</a></h3>
+  <p class="excerpt">Rescuers struggled in icy conditions after a 5.4-magnitude quake struck the remote Gansu Province, damaging thousands of homes.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/china-earthquake-kills-gansu-rescuers-race-to-find-survivors-in-sub-zero-temperatures" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 13:28 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88" target="_blank" rel="noopener">Paul Martin, former Canadian PM and ‘father of G20’, dies aged 88</a></h3>
+  <p class="excerpt">Martin was driving force behind creation of international leaders’ summit and Canada’s Liberal prime minister from 2003-06The former Canadian prime minister Paul Martin, one of the key figures in the creation of the G20, has died at the age of 88.Martin, who was a member of the Liberal party, served as Canada’s 21st prime minister from 2003 to 2006. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/obituaries/paul-martin-dead.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 01:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a></h3>
+  <p class="excerpt">PM hopes to finalise deal on set of international safeguards when UK hosts G20 meeting next yearG20 summit – live updatesAndy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement.He will meet the Chinese president, Xi Jinping, for talks later on Monday, having earlier said it was “crucial” that Beijing was onboard with any international accord. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered</a></h3>
+  <p class="excerpt">As one of Australia’s two biggest supermarkets remains offline following a cyber-attack that has so far cost it $180m, and reports of breaches continue to roll in from other affected businesses, Guardian technology reporter Josh Taylor and political correspondent Josh Butler answer your questions today at 12pmAustralian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacksIt’s been a week since the devastating 8 December cyber-attack, which forced Woolworths, one of Australia’s two biggest supermarket chains, to halt online orders. It quickly became </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/world/americas/raoni-metuktire-dead.html" target="_blank" rel="noopener">Raoni Metuktire, Amazonian Chief Who Defended Indigenous Rights, Has Died</a></h3>
+  <p class="excerpt">Born before his Kayapó people had regular contact with Western society, he helped lead the global fight for the protection of Indigenous lands and cultures. He was 94.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/world/americas/raoni-metuktire-dead.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/us/politics/congress-domestic-supersonic-flight.html" target="_blank" rel="noopener">Congress Votes to Legalize Supersonic Flight Over U.S.</a></h3>
+  <p class="excerpt">The bill directs the F.A.A. to set new noise-based standards for civil cross-country flights that go faster than the speed of sound, but it could be years before passengers can enjoy them.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/congress-domestic-supersonic-flight.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:03 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html" target="_blank" rel="noopener">What to Know About the U.S. Blockade of Cuba</a></h3>
+  <p class="excerpt">The Trump administration has cut off oil imports for nearly a year, worsening a humanitarian crisis, and is pressing Cuba’s leaders to go into exile.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:46 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-netherlands">
+  <div class="section-head">
+    <h2>Netherlands</h2>
+    <span class="count">3 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/medical-data-stolen-in-cyberattack-on-epilepsy-clinic-sein/" target="_blank" rel="noopener">Medical data stolen in cyberattack on epilepsy clinic SEIN</a></h3>
+  <p class="excerpt">Dutch epilepsy clinic SEIN has been hit by a cyberattack in which sensitive medical data from patients has been stolen,...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/medical-data-stolen-in-cyberattack-on-epilepsy-clinic-sein/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 14:43 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/new-dutch-german-train-line-hit-by-suspected-sabotage/" target="_blank" rel="noopener">New Dutch-German train line hit by suspected sabotage</a></h3>
+  <p class="excerpt">German police are investigating suspected sabotage on the new passenger rail line between Coevorden in Drenthe and Bad Bentheim, just...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/new-dutch-german-train-line-hit-by-suspected-sabotage/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 11:53 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/charity-launches-e200000-fund-for-hidden-energy-poverty/" target="_blank" rel="noopener">Charity launches €200,000 fund for “hidden” energy poverty</a></h3>
+  <p class="excerpt">Dutch poverty charity Armoedefonds has launched a “Warm Winter Fund” for the estimated 200,000 people in the Netherlands who cannot...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/charity-launches-e200000-fund-for-hidden-energy-poverty/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 10:57 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <div class="country-group">
+    <h2>Regional neighbors</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Turkey</h3>
+  <ul>
+    <li>
+      <a href="https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump says US and Turkey agree a deal on F-35 jets</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Russia</h3>
+  <ul>
+    <li>
+      <a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations: UK statement at the UN Security Council</a>
+    </li>
+    <li>
+      <a href="https://news.un.org/feed/view/en/story/2026/12/1168998" target="_blank" rel="noopener">Security Council LIVE: Ukraine under fire</a>
+    </li>
+    <li>
+      <a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">Putin argues before world leaders at G20 that the war in Ukraine is not an ‘illegal invasion’</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">G20 Live Updates: Divisions Over War in Ukraine Show as Putin Addresses Summit</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Iran</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer" target="_blank" rel="noopener">Did Russia really try to hack the UK’s energy network, and how do we know?</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/14/world/middleeast/eisenkot-netanyahu-israel-iran.html" target="_blank" rel="noopener">How Eisenkot Could Break With Netanyahu on Israel’s Approach to Iran</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Great powers</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>China</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html" target="_blank" rel="noopener">Earthquake in Northwest China Kills at Least 62</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">G20 Live Updates: Divisions Over War in Ukraine Show as Putin Addresses Summit</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/19ee0877-5519-4e18-8754-fd62da70e088?syn-25a6b1a6=1" target="_blank" rel="noopener">FirstFT: European leaders and Vladimir Putin trade barbs at G20</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>European Union</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/14/business/g20-economy-tariffs-us-china.html" target="_blank" rel="noopener">Economic Tension Between U.S. and Its Allies and Adversaries Hangs Over G20</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/929aca67-5a53-4a4e-bc45-3dff216b0421?syn-25a6b1a6=1" target="_blank" rel="noopener">Burnham targets linking of EU and UK electricity markets</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/live/2026/dec/14/eu-russia-sanctions-ukraine-g20-spain-sanchez-belgium-serbia-explosion-latest-news-updates" target="_blank" rel="noopener">EU split over Russian tourism ban – as it happened</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/14/world/europe/europe-china-shock-fries-coffins-cars.html" target="_blank" rel="noopener">Fries, Coffins, Cars: A Second ‘China Shock’ Alarms Europe</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>France</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/12/world/europe/david-lisnard-france-president.html" target="_blank" rel="noopener">From the French Riviera, the Mayor of Cannes Shakes Up France’s Election</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/society/2026/dec/14/gisele-pelicot-joanne-young-meet-first-time" target="_blank" rel="noopener">‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joanne Young meet for first time</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/videos/cwm25r0z41nyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot&#39;s emotional encounter</a>
+    </li>
+    <li>
+      <a href="https://www.thelocal.ch/20261214/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-263" target="_blank" rel="noopener">Today in Switzerland: A roundup of the latest news on Monday</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Germany</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/us-news/2026/dec/14/states-trump-administration-offshore-wind-lease-lawsuit" target="_blank" rel="noopener">Eight states sue Trump administration over $1.1bn deal to cancel offshore wind lease</a>
+    </li>
+    <li>
+      <a href="https://www.dutchnews.nl/2026/12/new-dutch-german-train-line-hit-by-suspected-sabotage/" target="_blank" rel="noopener">New Dutch-German train line hit by suspected sabotage</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Middle East</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Israel</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador" target="_blank" rel="noopener">Morocco appoints first ambassador to Israel to deepen ties</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Israel&#39;s new cabinet approves inquiry into 7 October 2023 attack</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/14/world/middleeast/october-7-inquiry-israel-eisenkot.html" target="_blank" rel="noopener">Israel Starts Oct. 7 Inquiry, Including Into Netanyahu’s Actions Before</a>
+    </li>
+    <li>
+      <a href="https://english.elpais.com/international/2026-12-14/lana-nusseibeh-trumps-candidate-for-the-un-tainted-by-the-war-in-sudan.html" target="_blank" rel="noopener">Lana Nusseibeh, Trump’s candidate for the UN, tainted by the war in Sudan</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Saudi Arabia</h3>
+  <ul>
+    <li>
+      <a href="https://www.ft.com/content/b2d8c075-6bcd-4dce-ae3f-0cd249a975e1?syn-25a6b1a6=1" target="_blank" rel="noopener">Biggest Middle Eastern oil producers lift output to prewar levels, says Opec</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen" target="_blank" rel="noopener">UK-made munition apparently used in deadly Saudi airstrike on Yemen</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>United Arab Emirates</h3>
+  <ul>
+    <li>
+      <a href="https://www.ft.com/content/74a28695-9352-4999-96d9-6e66970143a9?syn-25a6b1a6=1" target="_blank" rel="noopener">Burnham refuses to back down in opposing UAE’s UN candidate</a>
+    </li>
+    <li>
+      <a href="https://english.elpais.com/international/2026-12-14/lana-nusseibeh-trumps-candidate-for-the-un-tainted-by-the-war-in-sudan.html" target="_blank" rel="noopener">Lana Nusseibeh, Trump’s candidate for the UN, tainted by the war in Sudan</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/14/uk-burnham-lana-nusseibeh-uae-united-nations-secretary-general" target="_blank" rel="noopener">UK to oppose candidacy of UAE’s Lana Nusseibeh for UN secretary general</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/b2d8c075-6bcd-4dce-ae3f-0cd249a975e1?syn-25a6b1a6=1" target="_blank" rel="noopener">Biggest Middle Eastern oil producers lift output to prewar levels, says Opec</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Egypt</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/14/world/egypt-journalists-g20.html" target="_blank" rel="noopener">Egypt’s Journalists on Trial</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Central Asia</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Uzbekistan</h3>
+  <ul>
+    <li>
+      <a href="https://english.elpais.com/sports/2026-12-14/dommaraju-gukesh-world-chess-runner-up-i-need-something-outside-chess-that-makes-me-feel-human.html" target="_blank" rel="noopener">Dommaraju Gukesh, world chess runner-up: ‘I need something outside chess that makes me feel human’</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+
+  <section class="topic" id="sec-ir_theory">
+  <div class="section-head">
+    <h2>International Relations — Theory &amp; Analysis</h2>
+    <span class="count">5 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://warontherocks.com/the-information-front-ukraine-looks-to-europe-as-elections-near/" target="_blank" rel="noopener">The Information Front: Ukraine Looks to Europe as Elections Near</a></h3>
+  <p class="excerpt">Welcome to The Ukraine Compass, a weekly digest of Ukrainian commentary and analysis from across the political spectrum, only for War on the Rocks members. Each week, we bring you a curated selection of articles from Ukrainian media offering insight into how Ukrainians themselves debate the issues shaping their country.Western coverage often narrows the view to the battlefield &amp;#8212; these pieces widen it, revealing the texture of daily life, politics, and public argument in a nation at war. The perspectives gathered here are varied, candid, and often surprising, together forming a more compl</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/the-information-front-ukraine-looks-to-europe-as-elections-near/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:30 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://warontherocks.com/cogs-of-war/a-perfect-storm-of-risk-the-rise-of-the-neo-primes-and-the-retreat-of-independent-testing/" target="_blank" rel="noopener">A Perfect Storm of Risk: The Rise of the Neo-Primes and the Retreat of Independent Testing</a></h3>
+  <p class="excerpt">Two phenomena are colliding in the defense technology market: a massive infusion of venture capital and cuts to the Pentagon&amp;#8217;s independent test and evaluation enterprise. Taken together, they portend a perfect storm of risk, in which the best-capitalized early-movers &amp;#8212; not necessarily the best companies and the best products &amp;#8212; capture the market, while the Pentagon faces runaway sustainment costs due to problems caught too late, during fielding and combat. Those first movers that achieve rapid capture on the back of less testing and use their up-rounds to vertically integrate</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/cogs-of-war/a-perfect-storm-of-risk-the-rise-of-the-neo-primes-and-the-retreat-of-independent-testing/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 09:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/americas/trumps-hollow-sphere-influence" target="_blank" rel="noopener">Trump’s Hollow Sphere of Influence</a></h3>
+  <p class="excerpt">Why his Latin American allies won’t cohere into a bloc.</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/americas/trumps-hollow-sphere-influence" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 04:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/russia/real-purpose-russia-sanctions" target="_blank" rel="noopener">The Real Purpose of Russia Sanctions</a></h3>
+  <p class="excerpt">Sanctions won’t stop the war in Ukraine, but they will erode the Kremlin’s power.</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/russia/real-purpose-russia-sanctions" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 04:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://warontherocks.com/ais-biggest-impact-on-cyberwarfare-could-go-unnoticed/" target="_blank" rel="noopener">AI’s Biggest Impact on Cyberwarfare Could Go Unnoticed</a></h3>
+  <p class="excerpt">In recent months, the cyber risks posed by frontier artificial intelligence models have become impossible to ignore. Just two years ago, the world&amp;#8217;s most powerful AI models were inferior to a high-school-level hacker on cybersecurity tasks. Today, top models are finding critical vulnerabilities that have eluded professional experts for years and autonomously hacking major companies and governments. AI has now reportedly aided cyber intrusions into systems used across the CIA, FBI, Department of Agriculture, National Geospatial-Intelligence Agency, and Office of the Director of National I</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/ais-biggest-impact-on-cyberwarfare-could-go-unnoticed/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 08:30 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-conflicts">
+  <div class="section-head">
+    <h2>Conflicts &amp; Security</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations: UK statement at the UN Security Council</a></h3>
+  <p class="excerpt">Statement by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, at the UN Security Council meeting on Ukraine.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 16:33 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador" target="_blank" rel="noopener">Morocco appoints first ambassador to Israel to deepen ties</a></h3>
+  <p class="excerpt">Zineb Bentahila’s new role marks a step toward closer ties between the two countries days after Israel swore in a new governmentMorocco’s King Mohammed VI appointed Zineb Bentahila ⁠as the country’s first ambassador to Israel on Monday, the royal palace said, marking ⁠another step toward closer ⁠ties ​between the countries just days after Israel swore in a new government.“This is an exciting ⁠event for all citizens of Israel, particularly for those with roots in Morocco,” said Israeli prime minister ⁠Gadi Eisenkot, who took office on Thursday and is himself the ​son of Moroccan Jewish ‌immigra</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">Putin argues before world leaders at G20 that the war in Ukraine is not an ‘illegal invasion’</a></h3>
+  <p class="excerpt">Donald Trump’s invitation, which excluded Ukraine, has ended the Russian leader’s nearly five-year isolation from the forum of the world’s leading economies</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/what-is-g20-summit.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-what-to-know.html" target="_blank" rel="noopener">Death Toll Rises to 13 in Serbia Explosions</a></h3>
+  <p class="excerpt">Here’s what to know about the series of blasts at an explosives factory that shook a suburb of Belgrade, Serbia’s capital.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-what-to-know.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 08:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a></h3>
+  <p class="excerpt">PM hopes to finalise deal on set of international safeguards when UK hosts G20 meeting next yearG20 summit – live updatesAndy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement.He will meet the Chinese president, Xi Jinping, for talks later on Monday, having earlier said it was “crucial” that Beijing was onboard with any international accord. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">G20 Live Updates: Divisions Over War in Ukraine Show as Putin Addresses Summit</a></h3>
+  <p class="excerpt">President Trump is holding the two-day meeting at his golf resort outside Miami. He is set to meet with China’s leader, Xi Jinping, and sign a trade agreement with Vietnam.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/live/2026/dec/14/g20-donald-trump-putin-zelenskyy-ukraine-burnham-economy-ai-latest-news-updates" target="_blank" rel="noopener">G20 live updates: Trump says ‘it takes two to tango’ on ending Russia-Ukraine war as Zelenskyy thanks Kyiv’s allies</a></h3>
+  <p class="excerpt">Asked about Andy Burnham’s earlier comments that only Vladimir Putin could end the war, Trump broke with the US’s allies, stating: ‘It takes two to tango’European leaders at G20 summit confront Vladimir Putin over UkraineThe G20 summit is being hosted at the Trump National Doral resort, one of the president’s golf courses, in Florida.Perhaps one of the more striking aspects of the choice of location is the fact that it is home to a garish 22-foot gold statue of Trump. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/live/2026/dec/14/g20-donald-trump-putin-zelenskyy-ukraine-burnham-economy-ai-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:34 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/us/politics/rubio-vance-trump-g20-summit.html" target="_blank" rel="noopener">As G20 Opens, Rubio and Vance Offer a Preview of a Possible 2028 Rivalry</a></h3>
+  <p class="excerpt">Vice President JD Vance warned executives about socialism, while Secretary of State Marco Rubio’s office posted a video that seemed to hint at his ambitions.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/rubio-vance-trump-g20-summit.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:16 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/australia-news/2026/dec/15/it-needs-to-end-now-albanese-joins-chorus-of-g20-leaders-demanding-putin-stop-ukraine-war" target="_blank" rel="noopener">‘It needs to end now’: Albanese joins chorus of G20 leaders demanding Putin stop Ukraine war</a></h3>
+  <p class="excerpt">Australian prime minister also welcomes Christmas ceasefire announcement but says ‘we want this to be permanent’Get our breaking news email, free app or daily news podcastAnthony Albanese has joined a chorus of G20 leaders demanding Vladimir Putin “end his war”, isolating the absent Russian leader further, as another piecemeal ceasefire was secured.The US president, Donald Trump, announced an additional Christmas ceasefire in the conflict from 24 to 26 December but said he wanted to bring an end to the “ridiculous war”. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/australia-news/2026/dec/15/it-needs-to-end-now-albanese-joins-chorus-of-g20-leaders-demanding-putin-stop-ukraine-war" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:23 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump says US and Turkey agree a deal on F-35 jets</a></h3>
+  <p class="excerpt">Several world leaders condemn Russia’s war against Ukraine as Putin takes aim at sanctions and Kyiv’s leadership</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:21 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says" target="_blank" rel="noopener">UK has new plans to defend itself and Nato from Russian attack, defence chief says</a></h3>
+  <p class="excerpt">Sir Rich Knighton reveals ‘war-fighting readiness’ plans as it emerges Kremlin hackers had tried to attack British electricity networkBritain’s military has developed fresh war plans to defend the country and Nato from a Russian attack, the head of the armed forces has said, as it emerged Kremlin hackers had targeted the UK’s electricity network last summer.Sir Rich Knighton said the “price of peace is increasing” and argued that the UK could only deter a future conflict by showing leadership in Nato and generating “war-fighting readiness” across the British military. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Some UK defence capabilities will soon be at lowest point, military chief warns</a></h3>
+  <p class="excerpt">Air Chief Marshall Sir Richard Knighton said there would be &#34;gaps&#34; as old equipment was retired and replacements were not ready to be deployed.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:37 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-intelligence">
+  <div class="section-head">
+    <h2>Intelligence &amp; Espionage</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave" target="_blank" rel="noopener">New UK Special Representative for Syria appointed: Rosy Cave</a></h3>
+  <p class="excerpt">Rosy Cave has been appointed the UK’s Special Representative for Syria, and will take up the role in January 2027, succeeding Ann Snow.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 12:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Investment firm AJ Bell latest to be hit by suspected cyber-attack</a></h3>
+  <p class="excerpt">The firm says it has &#34;identified a security incident&#34; and is contacting affected customers.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/36fb060d-0837-4387-87a8-8ddd108de413?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Technology</a>
+      <a href="https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 17:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-what-to-know.html" target="_blank" rel="noopener">Death Toll Rises to 13 in Serbia Explosions</a></h3>
+  <p class="excerpt">Here’s what to know about the series of blasts at an explosives factory that shook a suburb of Belgrade, Serbia’s capital.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-what-to-know.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 08:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88" target="_blank" rel="noopener">Paul Martin, former Canadian PM and ‘father of G20’, dies aged 88</a></h3>
+  <p class="excerpt">Martin was driving force behind creation of international leaders’ summit and Canada’s Liberal prime minister from 2003-06The former Canadian prime minister Paul Martin, one of the key figures in the creation of the G20, has died at the age of 88.Martin, who was a member of the Liberal party, served as Canada’s 21st prime minister from 2003 to 2006. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/obituaries/paul-martin-dead.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 01:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a></h3>
+  <p class="excerpt">PM hopes to finalise deal on set of international safeguards when UK hosts G20 meeting next yearG20 summit – live updatesAndy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement.He will meet the Chinese president, Xi Jinping, for talks later on Monday, having earlier said it was “crucial” that Beijing was onboard with any international accord. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered</a></h3>
+  <p class="excerpt">As one of Australia’s two biggest supermarkets remains offline following a cyber-attack that has so far cost it $180m, and reports of breaches continue to roll in from other affected businesses, Guardian technology reporter Josh Taylor and political correspondent Josh Butler answer your questions today at 12pmAustralian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacksIt’s been a week since the devastating 8 December cyber-attack, which forced Woolworths, one of Australia’s two biggest supermarket chains, to halt online orders. It quickly became </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/14/san-francisco-hostage-shooting" target="_blank" rel="noopener">Two people dead after hostage standoff and police shooting in San Francisco</a></h3>
+  <p class="excerpt">Police, responding to reports of an assault, found a hostage situation and an active fireTwo people died in San Francisco after police responded to reports of an assault at a home on Friday, where officers encountered a hostage situation, saw flames in the home, and opened fire during the confrontation.Eugene Wong and Sue Brown died after the hostage standoff, according to the San Francisco Chronicle, which identified the victims, citing an official from the church they attended. Wong died of blunt force trauma, and Brown was found stabbed. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/14/san-francisco-hostage-shooting" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:40 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/business/trump-media-tae-technologies-merger.html" target="_blank" rel="noopener">Trump Media Shareholders Approve Merger With Nuclear Fusion Company</a></h3>
+  <p class="excerpt">President Trump’s company is merging with TAE Technologies at a time of financial strain for Trump Media, the parent of Truth Social.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/business/trump-media-tae-technologies-merger.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/us/politics/rubio-vance-trump-g20-summit.html" target="_blank" rel="noopener">As G20 Opens, Rubio and Vance Offer a Preview of a Possible 2028 Rivalry</a></h3>
+  <p class="excerpt">Vice President JD Vance warned executives about socialism, while Secretary of State Marco Rubio’s office posted a video that seemed to hint at his ambitions.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/rubio-vance-trump-g20-summit.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:16 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/business/new-bucket-multipail.html" target="_blank" rel="noopener">The Internet Is Losing Its Mind Over This Bucket</a></h3>
+  <p class="excerpt">It takes a lot to impress social media users. A blue cylindrical container called the MultiPail did it.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/business/new-bucket-multipail.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/trump-host-g20-at-his-own-resort" target="_blank" rel="noopener">Trump faces criticism over ‘absurd’ decision to host G20 summit at his own resorts</a></h3>
+  <p class="excerpt">World leaders and their entourages are staying at Trump’s National Doral Resort and he hosted a dinner at Mar-a-LagoWhile any political gain for Donald Trump’s hosting of the G20 summit has yet to be calculated, in purely financial terms the US president is already up on the deal.Several attending world leaders, along with their entourages of dozens to hundreds of people, are staying at the Trump National Doral Resort, where the summit is taking place, and paying The Trump Organization for the privilege. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/trump-host-g20-at-his-own-resort" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:56 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener">Chip-backed AI debt deals surpass $200bn</a></h3>
+  <p class="excerpt">New asset class to outpace data centre debt in coming years but lenders could be exposed to risk of depreciation</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:09 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-military">
+  <div class="section-head">
+    <h2>Military &amp; Defense</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/us/politics/melania-trump-g20-nuclear-technology.html" target="_blank" rel="noopener">On G20 Sidelines, Melania Trump Adopts New Cause: Nuclear Technology Education</a></h3>
+  <p class="excerpt">The first lady said she was joining forces with Rafael Grossi, director of the U.N.’s nuclear watchdog agency, at a time when both public figures are raising their international profiles.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/melania-trump-g20-nuclear-technology.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/business/trump-media-tae-technologies-merger.html" target="_blank" rel="noopener">Trump Media Shareholders Approve Merger With Nuclear Fusion Company</a></h3>
+  <p class="excerpt">President Trump’s company is merging with TAE Technologies at a time of financial strain for Trump Media, the parent of Truth Social.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/business/trump-media-tae-technologies-merger.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says" target="_blank" rel="noopener">UK has new plans to defend itself and Nato from Russian attack, defence chief says</a></h3>
+  <p class="excerpt">Sir Rich Knighton reveals ‘war-fighting readiness’ plans as it emerges Kremlin hackers had tried to attack British electricity networkBritain’s military has developed fresh war plans to defend the country and Nato from a Russian attack, the head of the armed forces has said, as it emerged Kremlin hackers had targeted the UK’s electricity network last summer.Sir Rich Knighton said the “price of peace is increasing” and argued that the UK could only deter a future conflict by showing leadership in Nato and generating “war-fighting readiness” across the British military. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Some UK defence capabilities will soon be at lowest point, military chief warns</a></h3>
+  <p class="excerpt">Air Chief Marshall Sir Richard Knighton said there would be &#34;gaps&#34; as old equipment was retired and replacements were not ready to be deployed.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:37 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/world/asia/japans-leader-seeks-to-talk-defense-with-trump.html" target="_blank" rel="noopener">Japan’s Leader Seeks to Talk Defense With Trump</a></h3>
+  <p class="excerpt">Prime Minister Sanae Takaichi wants to highlight her plans to raise Japan’s military spending about 50 percent in the next five years.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/world/asia/japans-leader-seeks-to-talk-defense-with-trump.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/colombia-gunmen-attack-padilla" target="_blank" rel="noopener">Gunmen kill at least 13 people in guerrilla-controlled region of Colombia</a></h3>
+  <p class="excerpt">Attack took place in Padilla amid wave of violence challenging Colombian president’s rightwing governmentAt least 19 people have been killed in Colombia in an eruption of violence as guerrilla groups retaliated against the attempt by the rightwing president, Abelardo de la Espriella, to clamp down.De la Espriella, in power since August, has launched raids on guerrillas, cartels and groups with paramilitary origins, intensifying the worst wave of violence in a decade. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/colombia-gunmen-attack-padilla" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 14:34 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/world/middleeast/eisenkot-netanyahu-israel-iran.html" target="_blank" rel="noopener">How Eisenkot Could Break With Netanyahu on Israel’s Approach to Iran</a></h3>
+  <p class="excerpt">The new Israeli prime minister still promises to prevent a nuclear-armed Iran. But he has signaled openness to diplomacy, not just force, analysts say.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/world/middleeast/eisenkot-netanyahu-israel-iran.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 10:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2026-12-14/cuba-caught-between-skepticism-and-urgency-over-us-plan-if-thats-the-way-so-be-it.html" target="_blank" rel="noopener">Cuba, caught between skepticism and urgency over US plan: ‘If that’s the way, so be it’</a></h3>
+  <p class="excerpt">Uncertainty, fears of a military attack and hopes of a Washington intervention leave Cubans anxiously awaiting the island’s fate</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/international/2026-12-14/cuba-caught-between-skepticism-and-urgency-over-us-plan-if-thats-the-way-so-be-it.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 08:43 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump to host new Israeli PM in Florida next week</a></h3>
+  <p class="excerpt">It will be the first meeting with Trump the since the former military chief won enough support from Israeli MPs to form a government on Thursday.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 05:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen" target="_blank" rel="noopener">UK-made munition apparently used in deadly Saudi airstrike on Yemen</a></h3>
+  <p class="excerpt">Houthis release video of recovery of remnant experts say is from Paveway IV guidance system made by Raytheon UKA munition produced in the UK by a British subsidiary of a US defence company appears to have been used in a Saudi airstrike on a detention centre in Yemen that killed at least 57 people, analysis of its remnants has revealed.The attack, one of the deadliest since fighting resumed in Yemen this summer, hit the Houthi-run detention centre in Saada, about 100 miles north of the capital, Sana’a, on Friday. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/46b416bf-d005-4b75-82b4-b4402f62abb1?syn-25a6b1a6=1" target="_blank" rel="noopener">Most UK utilities yet to start critical cyber defence work</a></h3>
+  <p class="excerpt">New warnings about AI cracking encryption have put a spotlight on the sector’s vulnerabilities</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/46b416bf-d005-4b75-82b4-b4402f62abb1?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/us/politics/trump-xi-china-denuclearization.html" target="_blank" rel="noopener">Trump and China at Odds Over Nuclear Arms Control Ahead of G20</a></h3>
+  <p class="excerpt">As President Trump meets again with Xi Jinping in an effort to curb the growth of China’s nuclear arsenal, new evidence suggests the nation is accelerating its atomic buildup.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/us/politics/trump-xi-china-denuclearization.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 00:44 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-technology">
+  <div class="section-head">
+    <h2>Technology</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Investment firm AJ Bell latest to be hit by suspected cyber-attack</a></h3>
+  <p class="excerpt">The firm says it has &#34;identified a security incident&#34; and is contacting affected customers.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/36fb060d-0837-4387-87a8-8ddd108de413?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Technology</a>
+      <a href="https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 17:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a></h3>
+  <p class="excerpt">PM hopes to finalise deal on set of international safeguards when UK hosts G20 meeting next yearG20 summit – live updatesAndy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement.He will meet the Chinese president, Xi Jinping, for talks later on Monday, having earlier said it was “crucial” that Beijing was onboard with any international accord. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered</a></h3>
+  <p class="excerpt">As one of Australia’s two biggest supermarkets remains offline following a cyber-attack that has so far cost it $180m, and reports of breaches continue to roll in from other affected businesses, Guardian technology reporter Josh Taylor and political correspondent Josh Butler answer your questions today at 12pmAustralian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacksIt’s been a week since the devastating 8 December cyber-attack, which forced Woolworths, one of Australia’s two biggest supermarket chains, to halt online orders. It quickly became </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/us/politics/melania-trump-g20-nuclear-technology.html" target="_blank" rel="noopener">On G20 Sidelines, Melania Trump Adopts New Cause: Nuclear Technology Education</a></h3>
+  <p class="excerpt">The first lady said she was joining forces with Rafael Grossi, director of the U.N.’s nuclear watchdog agency, at a time when both public figures are raising their international profiles.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/melania-trump-g20-nuclear-technology.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/19ee0877-5519-4e18-8754-fd62da70e088?syn-25a6b1a6=1" target="_blank" rel="noopener">FirstFT: European leaders and Vladimir Putin trade barbs at G20</a></h3>
+  <p class="excerpt">Also in today’s newsletter: Japan’s Sanae Takaichi pushes through food tax cut and key Nvidia China partner cuts financing for chip purchases</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/19ee0877-5519-4e18-8754-fd62da70e088?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:43 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/35190016-1800-4f0b-b388-87bffb34d23a?syn-25a6b1a6=1" target="_blank" rel="noopener">$11bn deal exposes battle to consolidate chip supply chain</a></h3>
+  <p class="excerpt">Critics say JSR’s acquisition by Mitsui Chemicals risks squandering Japan’s lead in next-generation semiconductor technology</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/35190016-1800-4f0b-b388-87bffb34d23a?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener">Chip-backed AI debt deals surpass $200bn</a></h3>
+  <p class="excerpt">New asset class to outpace data centre debt in coming years but lenders could be exposed to risk of depreciation</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:09 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/world/europe/russia-ukraine-uk-warning.html" target="_blank" rel="noopener">U.K. Leader Blames Russia for Cyber Attack on Energy Sector</a></h3>
+  <p class="excerpt">The announcement came amid warnings that the Kremlin is likely to increase so-called hybrid attacks next year.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/world/europe/russia-ukraine-uk-warning.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 18:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/videos/cw8084m18ry3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Satellite images reveal scale of Serbia blast damage</a></h3>
+  <p class="excerpt">More than 2,000 buildings have been damaged or destroyed in a deadly blast at an explosives factory in Serbia, BBC Verify analysis shows.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/videos/cw8084m18ry3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 18:07 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html" target="_blank" rel="noopener">The Deepening Challenges Facing A.I. Data Center Companies</a></h3>
+  <p class="excerpt">Known as “neoclouds,” young A.I. infrastructure companies appear increasingly at risk as concerns rise over their financing.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 16:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer" target="_blank" rel="noopener">Did Russia really try to hack the UK’s energy network, and how do we know?</a></h3>
+  <p class="excerpt">Attributing a cyber-attack is highly complex, and one expert said deciding to do so was about ‘geopolitical posturing’En route to the G20, Andy Burnham said it was almost certain that Russia’s FSB security agency had attempted a cyber-attack against UK energy infrastructure in the summer – the “first known offensive cyber-attack against Britain” by the Russian state.The revelation comes amid a growing drumbeat of cyber-attacks across Europe carried out by various actors, including Iran and Russia. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/business/china-us-rare-earths.html" target="_blank" rel="noopener">Rare-Earth Shortages Raise the Stakes for Trump’s Meeting With Xi</a></h3>
+  <p class="excerpt">Prices for some metals have soared to more than 100 times their price in China, and supply disruptions could threaten production of Nvidia’s advanced chips.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/business/china-us-rare-earths.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:25 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-economy">
+  <div class="section-head">
+    <h2>Economy &amp; Trade</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy" target="_blank" rel="noopener">BP announces $3.6bn deal to exit North Sea after more than 60 years</a></h3>
+  <p class="excerpt">Oil company says it expects to close transaction with UK-based Serica Energy by end of next yearNils Pratley: The question for Burnham after BP’s exit: how many barrels do you want from the North Sea?BP will leave the North Sea oil basin after six decades working in UK waters after striking a multimillion-pound deal to sell off its oil and gas fields.It will sell its North Sea business to a smaller British rival, Serica Energy, for as much as $3.6bn (£2.7bn) as part of a major overhaul of the 117-year-old company. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+      <a href="https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">Putin argues before world leaders at G20 that the war in Ukraine is not an ‘illegal invasion’</a></h3>
+  <p class="excerpt">Donald Trump’s invitation, which excluded Ukraine, has ended the Russian leader’s nearly five-year isolation from the forum of the world’s leading economies</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/what-is-g20-summit.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered</a></h3>
+  <p class="excerpt">As one of Australia’s two biggest supermarkets remains offline following a cyber-attack that has so far cost it $180m, and reports of breaches continue to roll in from other affected businesses, Guardian technology reporter Josh Taylor and political correspondent Josh Butler answer your questions today at 12pmAustralian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacksIt’s been a week since the devastating 8 December cyber-attack, which forced Woolworths, one of Australia’s two biggest supermarket chains, to halt online orders. It quickly became </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">G20 Live Updates: Divisions Over War in Ukraine Show as Putin Addresses Summit</a></h3>
+  <p class="excerpt">President Trump is holding the two-day meeting at his golf resort outside Miami. He is set to meet with China’s leader, Xi Jinping, and sign a trade agreement with Vietnam.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/14/states-trump-administration-offshore-wind-lease-lawsuit" target="_blank" rel="noopener">Eight states sue Trump administration over $1.1bn deal to cancel offshore wind lease</a></h3>
+  <p class="excerpt">Democratic-led states argue the agreement to pay German energy company RWE to abandon a project off New York’s coast violates federal lawA coalition of eight Democratic-led states sued the Trump administration on Monday over a $1.1bn deal with an offshore wind developer to abandon a project in a coastal area between Long Island and the New ⁠Jersey coast.The lawsuit, ⁠filed by ​states including New York and New Jersey, asked a judge to strike down an August 2026 agreement in which the federal ⁠government agreed to pay $1.1bn to a subsidiary of German energy company RWE to relinquish an offshore</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/14/states-trump-administration-offshore-wind-lease-lawsuit" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html" target="_blank" rel="noopener">What to Know About the U.S. Blockade of Cuba</a></h3>
+  <p class="excerpt">The Trump administration has cut off oil imports for nearly a year, worsening a humanitarian crisis, and is pressing Cuba’s leaders to go into exile.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/19ee0877-5519-4e18-8754-fd62da70e088?syn-25a6b1a6=1" target="_blank" rel="noopener">FirstFT: European leaders and Vladimir Putin trade barbs at G20</a></h3>
+  <p class="excerpt">Also in today’s newsletter: Japan’s Sanae Takaichi pushes through food tax cut and key Nvidia China partner cuts financing for chip purchases</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/19ee0877-5519-4e18-8754-fd62da70e088?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:43 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/12/business/tiaa-trusted-contacts.html" target="_blank" rel="noopener">TIAA Added Random People to a Woman’s Retirement Account. Why?</a></h3>
+  <p class="excerpt">TIAA asked a retired professor to name a trusted contact, in case it had concerns about her well-being. Then it added two people she’d never met.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/12/business/tiaa-trusted-contacts.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/35190016-1800-4f0b-b388-87bffb34d23a?syn-25a6b1a6=1" target="_blank" rel="noopener">$11bn deal exposes battle to consolidate chip supply chain</a></h3>
+  <p class="excerpt">Critics say JSR’s acquisition by Mitsui Chemicals risks squandering Japan’s lead in next-generation semiconductor technology</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/35190016-1800-4f0b-b388-87bffb34d23a?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump says US and Turkey agree a deal on F-35 jets</a></h3>
+  <p class="excerpt">Several world leaders condemn Russia’s war against Ukraine as Putin takes aim at sanctions and Kyiv’s leadership</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:21 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/indigenous-leader-raoni-metuktire-dies-brazil" target="_blank" rel="noopener">Revered Indigenous leader Raoni Metuktire dies in Brazil</a></h3>
+  <p class="excerpt">Elder, whose age was estimated at 89 or 94, fought to stop environment destruction and protect Indigenous landsBrazil’s most revered Indigenous leader, Raoni Metuktire, who gained international recognition for his efforts to combat environmental destruction and protect Indigenous lands, has died.With his trademark lip plate and bright yellow feather headdress, Metuktire was a member of the Mebêngôkre Indigenous people, known to outsiders as the Kayapó. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/indigenous-leader-raoni-metuktire-dies-brazil" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Putin tells G20 Ukraine war is not an invasion as Burnham urges him to &#39;end killing now&#39;</a></h3>
+  <p class="excerpt">Speaking to the gathering of world leaders by video link, Putin also blasts Western sanctions against Russia.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 19:35 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-politics">
+  <div class="section-head">
+    <h2>Politics &amp; Diplomacy</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations: UK statement at the UN Security Council</a></h3>
+  <p class="excerpt">Statement by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, at the UN Security Council meeting on Ukraine.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 16:33 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/speeches/uk-statement-for-the-interactive-dialogue-on-the-high-commissioners-oral-update-on-ukraine" target="_blank" rel="noopener">UK Statement for the Interactive Dialogue on the High Commissioner’s Oral Update on Ukraine</a></h3>
+  <p class="excerpt">UK Statement for the Interactive Dialogue on the High Commissioner’s Oral Update on the human rights situation in Ukraine. Delivered by the UK&#39;s Human Rights Ambassador, Eleanor Sanders.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/speeches/uk-statement-for-the-interactive-dialogue-on-the-high-commissioners-oral-update-on-ukraine" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 15:25 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador" target="_blank" rel="noopener">Morocco appoints first ambassador to Israel to deepen ties</a></h3>
+  <p class="excerpt">Zineb Bentahila’s new role marks a step toward closer ties between the two countries days after Israel swore in a new governmentMorocco’s King Mohammed VI appointed Zineb Bentahila ⁠as the country’s first ambassador to Israel on Monday, the royal palace said, marking ⁠another step toward closer ⁠ties ​between the countries just days after Israel swore in a new government.“This is an exciting ⁠event for all citizens of Israel, particularly for those with roots in Morocco,” said Israeli prime minister ⁠Gadi Eisenkot, who took office on Thursday and is himself the ​son of Moroccan Jewish ‌immigra</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates" target="_blank" rel="noopener">‘We are devastated’: Texas plaintiffs in Ten Commandments in schools case condemn US supreme court decision – live</a></h3>
+  <p class="excerpt">The court denied a request to review the Texas cases, despite a 1980 supreme court ruling that struck down a similar law in KentuckyUS supreme court won’t hear case on Ten Commandments in public schoolsSign up for the Breaking News US emailIvanka Trump, Donald Trump’s eldest daughter, said this morning that she was not interested in becoming the next US ambassador to the United Nations after the president publicly floated her for the role.“I’m deeply touched by the President’s kind words and grateful for the confidence he has always placed in me,” she wrote on X on Sunday. “While honored by hi</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+      <a href="https://english.elpais.com/usa/2026-12-14/us-supreme-court-upholds-requirement-to-display-the-ten-commandments-in-public-schools.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 21:56 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">Putin argues before world leaders at G20 that the war in Ukraine is not an ‘illegal invasion’</a></h3>
+  <p class="excerpt">Donald Trump’s invitation, which excluded Ukraine, has ended the Russian leader’s nearly five-year isolation from the forum of the world’s leading economies</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/us/politics/what-is-g20-summit.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://english.elpais.com/international/2026-12-14/putin-argues-before-world-leaders-at-g20-that-the-war-in-ukraine-is-not-an-illegal-invasion.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 20:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Israel&#39;s new cabinet approves inquiry into 7 October 2023 attack</a></h3>
+  <p class="excerpt">It is the first time Israel will investigate the authorities&#39; failures which enabled the deadly Hamas-led attack.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 16:03 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html" target="_blank" rel="noopener">Earthquake in Northwest China Kills at Least 62</a></h3>
+  <p class="excerpt">Rescuers struggled in icy conditions after a 5.4-magnitude quake struck the remote Gansu Province, damaging thousands of homes.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/china-earthquake-kills-gansu-rescuers-race-to-find-survivors-in-sub-zero-temperatures" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 13:28 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-what-to-know.html" target="_blank" rel="noopener">Death Toll Rises to 13 in Serbia Explosions</a></h3>
+  <p class="excerpt">Here’s what to know about the series of blasts at an explosives factory that shook a suburb of Belgrade, Serbia’s capital.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-what-to-know.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 08:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/13/us/politics/democratic-national-convention-philadelphia.html" target="_blank" rel="noopener">Philadelphia to Host 2028 Democratic National Convention</a></h3>
+  <p class="excerpt">The presidential nominating convention will be held Aug. 7-10, 2028, in the key battleground state of Pennsylvania.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/us/politics/democratic-national-convention-philadelphia.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.politico.com/news/2026/12/13/democratic-2028-convention-philadelphia-dnc-01209114" target="_blank" rel="noopener">Politico</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 02:28 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88" target="_blank" rel="noopener">Paul Martin, former Canadian PM and ‘father of G20’, dies aged 88</a></h3>
+  <p class="excerpt">Martin was driving force behind creation of international leaders’ summit and Canada’s Liberal prime minister from 2003-06The former Canadian prime minister Paul Martin, one of the key figures in the creation of the G20, has died at the age of 88.Martin, who was a member of the Liberal party, served as Canada’s 21st prime minister from 2003 to 2006. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/13/obituaries/paul-martin-dead.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 01:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’</a></h3>
+  <p class="excerpt">PM hopes to finalise deal on set of international safeguards when UK hosts G20 meeting next yearG20 summit – live updatesAndy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement.He will meet the Chinese president, Xi Jinping, for talks later on Monday, having earlier said it was “crucial” that Beijing was onboard with any international accord. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:54 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">G20 Live Updates: Divisions Over War in Ukraine Show as Putin Addresses Summit</a></h3>
+  <p class="excerpt">President Trump is holding the two-day meeting at his golf resort outside Miami. He is set to meet with China’s leader, Xi Jinping, and sign a trade agreement with Vietnam.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 14, 22:41 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <footer class="foot">
+    Generated 2026-12-14 23:02 UTC ·
+    Aggregated from reliable sources (NYT, Foreign Affairs, FT, official government sites).
+    Headlines &amp; excerpts link to originals; no paywalled full text is reproduced.
+  </footer>
+</main>
+</body>
+</html>
