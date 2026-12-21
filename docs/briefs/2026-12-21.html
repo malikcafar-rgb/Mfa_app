@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Brief — Monday, 21 December 2026</title>
+<style>
+  /* New York Times–inspired: white background, serif headlines, hairline rules,
+     sans-serif labels, minimal color. */
+  :root {
+    --bg: #ffffff;
+    --text: #121212;        /* near-black body */
+    --muted: #666666;       /* bylines / meta */
+    --faint: #999999;
+    --rule: #e2e2e2;        /* hairline dividers */
+    --rule-strong: #121212; /* section top rules */
+    --link: #326891;        /* NYT link blue, used sparingly */
+    --official: #9a6a00;    /* restrained gold-brown */
+    --wire: #326891;
+    --analysis: #6a4c93;
+    --serif: Georgia, "Times New Roman", "Times", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--serif); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 90px; }
+
+  /* Masthead — centered serif wordmark with black rules above/below. */
+  header.masthead { background: var(--bg); border-bottom: 1px solid var(--text);
+    padding: 14px 24px 0; }
+  .masthead-inner { max-width: 960px; margin: 0 auto; }
+  .brand { text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--text);
+    margin-bottom: 8px; }
+  .brand .kicker { font-family: var(--sans); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .brand h1 { font-family: var(--serif); font-weight: 700; margin: 4px 0 2px;
+    font-size: 40px; letter-spacing: -.01em; line-height: 1.05; }
+  .brand .date { font-family: var(--sans); color: var(--muted); font-size: 12.5px;
+    letter-spacing: .02em; }
+  .nav { display: flex; gap: 20px; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    padding: 8px 0 10px; }
+  .nav a { color: var(--text); font-weight: 600; }
+  .nav a:hover { color: var(--link); }
+
+  /* Links-only / status banner — quiet, italic serif. */
+  .banner { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: 10px 0; margin: 18px 0 6px; color: var(--muted); font-size: 14px;
+    font-style: italic; }
+
+  /* Executive summary — a boxed "lede" with a sans label. */
+  .exec { border: 1px solid var(--text); padding: 22px 24px; margin: 24px 0 8px; }
+  .exec h2 { font-family: var(--sans); margin: 0 0 10px; font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700; }
+  .exec p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; }
+  .exec p:last-child { margin-bottom: 0; }
+  .exec .ir { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px; }
+  .exec .ir h3 { font-family: var(--sans); margin: 0 0 6px; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--analysis); font-weight: 700; }
+  .exec .ir p { font-size: 16px; }
+
+  /* Section fronts — serif head with a strong black rule above (NYT section style). */
+  section.topic { margin: 34px 0 0; }
+  .section-head { border-top: 2px solid var(--rule-strong); padding-top: 8px; margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 10px; }
+  .section-head h2 { font-family: var(--serif); margin: 0; font-size: 22px; font-weight: 700;
+    letter-spacing: -.01em; }
+  .section-head .count { font-family: var(--sans); color: var(--faint); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em; }
+  .section-brief { font-style: italic; color: #333; padding: 6px 0 2px; margin: 6px 0;
+    font-size: 15px; border-left: 3px solid var(--rule-strong); padding-left: 12px; }
+
+  /* Story cards — serif headline, hairline divider, sans meta. */
+  .card { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .card:last-child { border-bottom: none; }
+  .card h3 { font-family: var(--serif); margin: 0 0 5px; font-size: 20px; font-weight: 700;
+    line-height: 1.25; letter-spacing: -.005em; }
+  .card h3 a { color: var(--text); }
+  .card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .card .ai { margin: 4px 0 6px; font-size: 15px; color: #333; line-height: 1.5; }
+  .card .excerpt { margin: 4px 0 6px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-family: var(--sans); font-size: 12px; margin-top: 5px; color: var(--faint); }
+
+  /* Tier labels — small uppercase sans, a dot of color, no boxes. */
+  .badge { font-family: var(--sans); font-size: 10.5px; letter-spacing: .07em;
+    text-transform: uppercase; font-weight: 700; display: inline-flex; align-items: center; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block; margin-right: 5px; background: currentColor; }
+  .badge.official { color: var(--official); }
+  .badge.wire { color: var(--wire); }
+  .badge.analysis { color: var(--analysis); }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--sans); }
+  .sources a { color: var(--muted); }
+  .sources a:hover { color: var(--link); text-decoration: underline; }
+  .sources a::after { content: "·"; margin-left: 6px; color: var(--faint); }
+  .sources a:last-child::after { content: ""; }
+
+  /* Country watch — bordered cards with serif titles. */
+  .country-group { margin-top: 30px; }
+  .country-group > h2 { font-family: var(--sans); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700;
+    border-bottom: 1px solid var(--rule-strong); padding-bottom: 6px; }
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px; margin-top: 14px; }
+  .country-card { border: 1px solid var(--rule); padding: 14px 16px; }
+  .country-card h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .country-card ul { margin: 0; padding: 0; list-style: none; }
+  .country-card li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 15px;
+    line-height: 1.35; }
+  .country-card li:first-child { border-top: none; }
+  .country-card li a { color: var(--text); }
+  .country-card li a:hover { text-decoration: underline; }
+
+  /* Archive + table of contents. */
+  .archive-list { list-style: none; padding: 0; margin: 22px 0; }
+  .archive-list li { padding: 14px 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--serif); font-size: 19px; }
+  .archive-list li a:hover { text-decoration: underline; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 4px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+  .toc a { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    font-weight: 600; }
+  .toc a:hover { color: var(--link); }
+
+  footer.foot { font-family: var(--sans); color: var(--faint); font-size: 11.5px; margin-top: 56px;
+    padding-top: 18px; border-top: 1px solid var(--rule); line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 30px; }
+    .exec p { font-size: 16px; }
+    .card h3 { font-size: 18px; }
+    .country-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="kicker">Diplomat Daily Briefing</span>
+      <h1>Today's Brief</h1>
+      <span class="date">Monday, 21 December 2026 · 188 articles across 180 stories</span>
+    </div>
+    <nav class="nav">
+  <a href="../index.html">Dashboard</a>
+  <a href="../archive.html">Archive</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="banner">AI summaries unavailable (401 Invalid bearer token (request_id: req_011CiEwXz6fc3AFtbHFB1ptC, path: /v1/messages, type: authentication_error)) — showing links only.</div>
+
+
+  <h2 id="country-watch" style="margin-top:24px;font-size:20px;border-bottom:2px solid var(--rule-strong);padding-bottom:6px;">Country Profiles</h2>
+  <section class="topic" id="ctry-spain">
+  <div class="section-head">
+    <h2>Spain</h2>
+    <span class="count">4 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/a825e21c-fd4d-4f74-bba3-a2dc296953e9?syn-25a6b1a6=1" target="_blank" rel="noopener">Pedro Sánchez sparks fury by pardoning ally as he leaves office</a></h3>
+  <p class="excerpt">Outgoing Spanish premier reduces punishment for former attorney-general convicted of leaking information about boyfriend of PM’s rival</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/a825e21c-fd4d-4f74-bba3-a2dc296953e9?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 11:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods" target="_blank" rel="noopener">Storm Diane batters Spain with 20-metre waves</a></h3>
+  <p class="excerpt">Galicia records 100mph winds, as elsewhere Tanzania is hit by deluge and large parts of US brace for freezing conditionsMuch of the western coastline of Spain and Portugal has been under a red warning over the weekend, as the passing of Storm Diane brought strong winds and high waves. On Saturday evening, it produced waves of a size rarely measured even in the Atlantic off the coast of Galicia, with the highest individual waves measuring 21.19 metres by the Estaca de Bares deep-water buoy.Estaca de Bares, Spain’s northernmost point, also recorded the strongest gust on Saturday of 156km/h (appr</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:28 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">Eurostar hit by cyber-attack that may have stolen customer travel details</a></h3>
+  <p class="excerpt">Rail operator warns passengers to be wary of unexpected emails, texts or ​calls, as Spain’s Renfe also reports incident How long can organisations keep your data, and should you be concerned?Business live – latest updatesEurostar has been hit by a cyber-attack days before Christmas, marking the second hack of a big European rail operator in recent weeks.The rail company, which runs services connecting the UK, France, Belgium, the Netherlands and Germany, said its systems had detected unauthorised activity. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c607441zejvjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">We&#39;re optimistic about the new Spanish government</a></h3>
+  <p class="excerpt">Some think the new administration will be good for the economy, but others say it is too right wing.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c607441zejvjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 00:27 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-switzerland">
+  <div class="section-head">
+    <h2>Switzerland</h2>
+    <span class="count">4 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261221/swiss-woman-detained-by-ice-in-us-returns-to-zurich" target="_blank" rel="noopener">Swiss woman detained by ICE in U.S. returns to Zurich</a></h3>
+  <p class="excerpt">The 23-year-old originally travelled to the US to work as an au pair, but was detained in Dallas Airport and spent over a month in an ICE facility before being returned.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261221/swiss-woman-detained-by-ice-in-us-returns-to-zurich" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:07 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261221/emotions-still-raw-one-year-on-from-swiss-fire-disaster" target="_blank" rel="noopener">Emotions still raw one year on from Swiss fire disaster</a></h3>
+  <p class="excerpt">Emotions remain raw as the first anniversary looms of the deadly New Year&#39;s fire that tore through a bar in the plush Swiss ski resort of Crans-Montana.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261221/emotions-still-raw-one-year-on-from-swiss-fire-disaster" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:27 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261221/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-264" target="_blank" rel="noopener">Today in Switzerland: A roundup of the latest news on Monday</a></h3>
+  <p class="excerpt">Government extends duration of short-time work compensation; Federal Council examines introduction of lower speed limit on Swiss motorways; and more news in our Monday roundup.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261221/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-264" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:23 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261220/cyberattack-steals-data-on-police-and-judges-in-swiss-region" target="_blank" rel="noopener">Cyberattack steals data on police and judges in Swiss region</a></h3>
+  <p class="excerpt">A cyberattack on a southwestern region of Switzerland stole personal data of police officers, judges and other civil servants, a federation for public sector workers and a site monitoring such intrusions said.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261220/cyberattack-steals-data-on-police-and-judges-in-swiss-region" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 20, 14:29 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_kingdom">
+  <div class="section-head">
+    <h2>United Kingdom</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/case-studies/uk-china-cooperation-on-intellectual-property" target="_blank" rel="noopener">UK-China Cooperation on Intellectual Property</a></h3>
+  <p class="excerpt">The UK aims to promote the non-discriminatory and transparent application of IP rules within national IP regimes.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/case-studies/uk-china-cooperation-on-intellectual-property" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:08 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live</a></h3>
+  <p class="excerpt">Housing secretary says Andy Burnham is ‘very upset’ about briefing against Charles said to come from a ‘senior government source’Downing Street said it expects all foreign diplomats to abide by the UK’s laws, after two Saudi officials facing allegations of rape reportedly fled the country.Harry Cockburn has the story about the allegations here.Any allegations of this nature are incredibly serious and must be fully investigated, and the law must be allowed to take its course.We’ve made it clear to the Saudi government that we expect all foreign diplomats in the UK to abide by our laws, in the s</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">Markets shrug off US export control legislation on chip sales to China – business live</a></h3>
+  <p class="excerpt">Rolling coverage of the latest economic and financial newsUK retailers are worried that January will be tough, as households struggle amid the cost of lving squeeze.The latest poll of the sector from the CBI shows that retail sales volumes fell over the last year, following a rebound in November. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:37 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/c040ed99-9417-4ace-8f52-666ca5e7d127?syn-25a6b1a6=1" target="_blank" rel="noopener">Mother Russia — a post-Soviet caper of surveillance and small-time crime</a></h3>
+  <p class="excerpt">Lauren Yee’s comedy offers a light-hearted take on the chaos of early 1990s Russia in a smart, funny chamber piece at London’s Hampstead Theatre</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/c040ed99-9417-4ace-8f52-666ca5e7d127?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:30 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/europe/uk-drug-rape-sexual-assault-pelicot-joanne-young.html" target="_blank" rel="noopener">U.K. Police Warn of ‘Global Threat’ of Drug Rape Networks</a></h3>
+  <p class="excerpt">The Gisèle Pelicot case was initially viewed by many as an aberration. But British authorities say drug-facilitated sexual offenses are more widespread than previously thought.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/uk-drug-rape-sexual-assault-pelicot-joanne-young.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh" target="_blank" rel="noopener">UN to appoint caretaker secretary general as UK row with UAE deepens</a></h3>
+  <p class="excerpt">Catherine Pollard expected to take up role as supporters of blocked Emirati candidate Lana Nusseibeh round on BritainUK politics live – latest updatesThe UN security council will be forced to appoint a caretaker secretary general for an initial two months on Monday as the British decision to block Lana Nusseibeh, the candidate from the United Arab Emirates, starts to create serious tensions between Abu Dhabi and London.It is expected Catherine Pollard, the undersecretary general for budget, compliance and management, will be appointed on an interim basis after the UN security council (UNSC) re</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:34 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/18/world/europe/ranulph-fiennes-uk.html" target="_blank" rel="noopener">U.K. Court Suspends Wife’s Power of Attorney Over British Explorer Ranulph Fiennes</a></h3>
+  <p class="excerpt">Friends and relatives of Sir Ranulph Fiennes, 82, a national figure diagnosed with Parkinson’s, had accused his wife of concealing his whereabouts.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/18/world/europe/ranulph-fiennes-uk.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK warns Saudi Arabia that diplomats must obey law after report two fled country</a></h3>
+  <p class="excerpt">The Sun on Sunday reports the two diplomats fled the UK after allegations of rape from two women in London.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:28 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_states">
+  <div class="section-head">
+    <h2>United States</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tens of thousands of Hezbollah supporters stage mass protest in central Beirut</a></h3>
+  <p class="excerpt">The protest by the armed group&#39;s supporters comes amid the worst confrontation with the Lebanese state in almost two decades.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/21/beirut-anti-government-protest-hezbollah-lebanon" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 03:20 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html" target="_blank" rel="noopener">China Confirms 3 MERS Cases, Its First in More than a Decade</a></h3>
+  <p class="excerpt">Three people in the northwestern region of Xinjiang were infected, including a 79-year-old woman who died.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/music/2026/dec/21/frankie-valli-frontman-with-vocal-group-the-four-seasons-dies-aged-92" target="_blank" rel="noopener">Frankie Valli, Four Seasons frontman and the inspiration behind Jersey Boys, dies aged 92</a></h3>
+  <p class="excerpt">Leader of band whose chart-topping story became a smash musical and a Clint Eastwood-directed film was a powerful vocalist known for hits such as Working My Way Back to You and Walk Like a ManDoo-wop, psychedelia, disco … Frankie Valli had a sound for every season of American popFrankie Valli: a life in picturesFrankie Valli, frontman with vocal pop group the Four Seasons who epitomised Italian-American charisma and cool, has died aged 92.The news was announced by the Valli family and the Four Seasons Organization on Sunday 20 December, the same day the singer died. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/music/2026/dec/21/frankie-valli-frontman-with-vocal-group-the-four-seasons-dies-aged-92" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:03 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/business/dealbook/ai-rally-chalamet-guardrails.html" target="_blank" rel="noopener">A.I. Bulls Are Unfazed by Calls to Rein In the Technology</a></h3>
+  <p class="excerpt">Tech stocks have rebounded even as Washington vows to pursue tougher oversight.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/business/dealbook/ai-rally-chalamet-guardrails.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">China threatens &#39;measures&#39; against US laws to restrict AI chip exports</a></h3>
+  <p class="excerpt">It comes after Nvidia&#39;s Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live</a></h3>
+  <p class="excerpt">Housing secretary says Andy Burnham is ‘very upset’ about briefing against Charles said to come from a ‘senior government source’Downing Street said it expects all foreign diplomats to abide by the UK’s laws, after two Saudi officials facing allegations of rape reportedly fled the country.Harry Cockburn has the story about the allegations here.Any allegations of this nature are incredibly serious and must be fully investigated, and the law must be allowed to take its course.We’ve made it clear to the Saudi government that we expect all foreign diplomats in the UK to abide by our laws, in the s</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Aliens and Terminator actor Lance Henriksen dies at 86</a></h3>
+  <p class="excerpt">The US actor also starred in Steven Spielberg&#39;s Close Encounters of the Third Kind in 1977.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">PM vows to take action after anonymous briefings against the King</a></h3>
+  <p class="excerpt">Over the weekend an unnamed government figure criticised the King for intervening on plans to scrap the House of Lords.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:58 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-netherlands">
+  <div class="section-head">
+    <h2>Netherlands</h2>
+    <span class="count">3 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/i-learned-my-dutch-serving-coffee-from-a-tuk-tuk/" target="_blank" rel="noopener">“I learned my Dutch serving coffee from a tuk-tuk”</a></h3>
+  <p class="excerpt">Stavros Moraitis moved from Athens to Amsterdam in 2019 with his half-Dutch, half-Greek partner Roxane. After a year and a...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/i-learned-my-dutch-serving-coffee-from-a-tuk-tuk/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:36 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">Eurostar hit by cyber-attack that may have stolen customer travel details</a></h3>
+  <p class="excerpt">Rail operator warns passengers to be wary of unexpected emails, texts or ​calls, as Spain’s Renfe also reports incident How long can organisations keep your data, and should you be concerned?Business live – latest updatesEurostar has been hit by a cyber-attack days before Christmas, marking the second hack of a big European rail operator in recent weeks.The rail company, which runs services connecting the UK, France, Belgium, the Netherlands and Germany, said its systems had detected unauthorised activity. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/dreams-of-a-white-christmas-melt-as-the-rain-moves-in/" target="_blank" rel="noopener">Dreams of a white Christmas melt as the rain moves in</a></h3>
+  <p class="excerpt">If you were hoping to wake up to an idyllic snow globe in the Netherlands, stop reading now. This year&amp;#8217;s...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/dreams-of-a-white-christmas-melt-as-the-rain-moves-in/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 20, 22:38 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <div class="country-group">
+    <h2>Regional neighbors</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Russia</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html" target="_blank" rel="noopener">Ukraine Launches New Strikes on Key Crimean Bridge</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">EU sends experts to Serbia to help investigate explosives factory blasts</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/c040ed99-9417-4ace-8f52-666ca5e7d127?syn-25a6b1a6=1" target="_blank" rel="noopener">Mother Russia — a post-Soviet caper of surveillance and small-time crime</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">The Billionaire at the Center of Russia’s Weapons Deals With Iran</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Iran</h3>
+  <ul>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tens of thousands of Hezbollah supporters stage mass protest in central Beirut</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html" target="_blank" rel="noopener">What We Know About Iran’s Military Budget</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">The Billionaire at the Center of Russia’s Weapons Deals With Iran</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Great powers</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>China</h3>
+  <ul>
+    <li>
+      <a href="https://www.gov.uk/government/case-studies/uk-china-cooperation-on-intellectual-property" target="_blank" rel="noopener">UK-China Cooperation on Intellectual Property</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html" target="_blank" rel="noopener">China Confirms 3 MERS Cases, Its First in More than a Decade</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">China threatens &#39;measures&#39; against US laws to restrict AI chip exports</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">Markets shrug off US export control legislation on chip sales to China – business live</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>European Union</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">EU sends experts to Serbia to help investigate explosives factory blasts</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/7c31aa7f-32fc-499b-b81a-7deeeb57137e?syn-25a6b1a6=1" target="_blank" rel="noopener">EU talks on ‘Made in Europe’ rules and car emissions collapse</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/trump-eu-migration-questionnaire.html" target="_blank" rel="noopener">Trump Administration Pressures E.U. on Migration With Questionnaire</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/ee7e6b66-1ce8-4332-a127-f5903b5d11e0?syn-25a6b1a6=1" target="_blank" rel="noopener">EU to review free trade agreements to root out hidden barriers</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>France</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">Eurostar hit by cyber-attack that may have stolen customer travel details</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Germany</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">Eurostar hit by cyber-attack that may have stolen customer travel details</a>
+    </li>
+    <li>
+      <a href="https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/" target="_blank" rel="noopener">An Assessment of the U.S. Army’s New Warfighting Blueprint</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Middle East</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Israel</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/israel-gaza-eisenkot-liberman-board-of-peace.html" target="_blank" rel="noopener">Israel’s Defense Minister Gives Trump’s Board of Peace 90 Days to Disarm Hamas</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html" target="_blank" rel="noopener">What We Know About Iran’s Military Budget</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/cd77a621-da72-47e7-8016-5f85f890134b?syn-25a6b1a6=1" target="_blank" rel="noopener">Israeli PM Eisenkot prepares to meet with US President Trump</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/20/world/middleeast/eisenkot-violent-protests-netanyahu.html" target="_blank" rel="noopener">Eisenkot Vows Not to ‘Surrender’ as Israeli Protests Turn Violent Again</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Saudi Arabia</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK warns Saudi Arabia that diplomats must obey law after report two fled country</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>United Arab Emirates</h3>
+  <ul>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Twelve killed after lorry hits bus on highway in UAE&#39;s Sharjah</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh" target="_blank" rel="noopener">UN to appoint caretaker secretary general as UK row with UAE deepens</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Egypt</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies" target="_blank" rel="noopener">King of Egyptian pop Mohamed Mounir dies aged 72</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+
+  <section class="topic" id="sec-ir_theory">
+  <div class="section-head">
+    <h2>International Relations — Theory &amp; Analysis</h2>
+    <span class="count">3 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://warontherocks.com/cogs-of-war/the-sensing-and-fusion-layer-who-should-wire-the-kill-chain-together/" target="_blank" rel="noopener">The Sensing and Fusion Layer: Who Should Wire the Kill Chain Together?</a></h3>
+  <p class="excerpt">Militaries have always had to piece together a picture of the battlefield from scattered sources. Drone swarms, hypersonic missiles, and a contested electromagnetic spectrum have made that much harder. Jim Rebesco (Striveworks), Brian Morrison (Lyntris), and Frank Bantell (Smack Technologies) join the show to discuss how much compute belongs at the edge and testing AI models after fielding. They also debate whether the government is better served by a single platform or a layered kill chain that it can integrate itself. Image: 2nd Lt. Daniel White via DVIDS, The post The Sensing and Fusion Lay</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/cogs-of-war/the-sensing-and-fusion-layer-who-should-wire-the-kill-chain-together/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/russia/what-if-europe-abandons-ukraine" target="_blank" rel="noopener">What If Europe Abandons Ukraine?</a></h3>
+  <p class="excerpt">How Russia would exploit a divided continent.</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/russia/what-if-europe-abandons-ukraine" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 04:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/" target="_blank" rel="noopener">An Assessment of the U.S. Army’s New Warfighting Blueprint</a></h3>
+  <p class="excerpt">When I was a boot second lieutenant in a U.S. Army tank battalion in Germany in 1987, I remember reading the Army&amp;#8217;s warfighting manual, FM 100-5, Operations, which came to be known as AirLand Battle. Almost 40 years later, I still recall having a sense of how my tank platoon fit into the Army&amp;#8217;s larger operational warfighting picture. But the manual did not tell me my tank platoon was already lethal in the close fight. Instead, it told me that good, hard, realistic training with the right kit and systems would prepare me and my soldiers to fight and win The post An Assessment of the</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:30 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-conflicts">
+  <div class="section-head">
+    <h2>Conflicts &amp; Security</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tens of thousands of Hezbollah supporters stage mass protest in central Beirut</a></h3>
+  <p class="excerpt">The protest by the armed group&#39;s supporters comes amid the worst confrontation with the Lebanese state in almost two decades.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/21/beirut-anti-government-protest-hezbollah-lebanon" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 03:20 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/uk-news/live/2026/dec/21/joanne-young-philip-young-sentencing-drug-rape-wife-latest-news-updates" target="_blank" rel="noopener">Life sentence would be justified for Philip Young who drugged and raped wife, prosecutor tells court – latest updates</a></h3>
+  <p class="excerpt">Young, a former Conservative councillor, facing sentencing as well as five other men who abused her at the couple’s Wiltshire homeOpening the case against Philip Young, Sarah Jones KC, prosecuting, told Winchester Crown court:Outwardly to his wife, his children, to her family and their friends, Philip Young presented himself as the perfect husband, father, businessman and host.No one in their circle had any notion as to the double life he was leading or the abuse, sexual violence and danger to which he was exposing his wife, least of all Joanne Young herself. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/uk-news/live/2026/dec/21/joanne-young-philip-young-sentencing-drug-rape-wife-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:10 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Andrew tells court man who ran towards car seemed like a &#39;hostile threat&#39;</a></h3>
+  <p class="excerpt">Alex Jenkinson, 39, from Stowmarket, Suffolk, denies the charges against him.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:03 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/videos/ckn887pp9090o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">When Frankie Valli was awarded a star on Hollywood Walk of Fame</a></h3>
+  <p class="excerpt">In 2024, he was awarded a star on the Hollywood Walk of Fame for his work as the frontman for the band the Four Seasons.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/videos/ckn887pp9090o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">House to vote on bill to tighten export controls on advanced chips after Nvidia scandal – US politics live</a></h3>
+  <p class="excerpt">US lawmakers want to further crack down on Chinese access to advanced chipmaking equipmentSign up for the Breaking News US emailCaroline Wren – a newly appointed White House political and communications staffer, hired to work alongside new press secretary Mike Waltz – is “a true Maga warrior”, according to the Donald Trump ally Steve Bannon. But a review of her social media history reveals that she, like Waltz, was very publicly against the US president before she was for him.Her most stinging criticism of Trump came in late 2012, when Wren, who had worked on the failed presidential campaign o</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/21/first-thing-mike-johnson-overriding-trump-epstein-veto" target="_blank" rel="noopener">Mike Johnson warns of ‘harmful lawfare’ after overriding Trump’s Epstein veto | First Thing</a></h3>
+  <p class="excerpt">Departing Republican House speaker expresses concern over how the bill was formulated. Plus, can the world’s most colossal trees survive an era of megafires?Good morning. Mike Johnson, a staunch Donald Trump ally, has defended overriding the president’s veto of the Epstein Files Transparency Act, saying he weighed “the sum total of everything”. Still, Johnson echoed Trump’s concerns over how the bill was drafted, warning it “opens the door for needless and, I think, harmful lawfare”.The act requires the US Department of Justice to release remaining records on convicted sex offender Jeffrey Eps</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/21/first-thing-mike-johnson-overriding-trump-epstein-veto" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/europe/uk-drug-rape-sexual-assault-pelicot-joanne-young.html" target="_blank" rel="noopener">U.K. Police Warn of ‘Global Threat’ of Drug Rape Networks</a></h3>
+  <p class="excerpt">The Gisèle Pelicot case was initially viewed by many as an aberration. But British authorities say drug-facilitated sexual offenses are more widespread than previously thought.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/uk-drug-rape-sexual-assault-pelicot-joanne-young.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Twelve killed after lorry hits bus on highway in UAE&#39;s Sharjah</a></h3>
+  <p class="excerpt">It is the third road accident resulting in multiple casualties in the UAE in six weeks.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:43 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html" target="_blank" rel="noopener">What We Know About Iran’s Military Budget</a></h3>
+  <p class="excerpt">The armed forces have built a self-sustaining system that has allowed them to replenish their arsenal and hold their own in the U.S.-Israeli war, our reporting found.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine</a></h3>
+  <p class="excerpt">An analysis of years of public spending reveals how generals built an arsenal that could ensure their survival at any cost. Ordinary Iranians paid the price.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:10 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">The Billionaire at the Center of Russia’s Weapons Deals With Iran</a></h3>
+  <p class="excerpt">The billionaire Dzhamaldin Pashaev has used his ships to help Moscow acquire weapons and technology from abroad, providing crucial supplies for the war against Ukraine.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK warns Saudi Arabia that diplomats must obey law after report two fled country</a></h3>
+  <p class="excerpt">The Sun on Sunday reports the two diplomats fled the UK after allegations of rape from two women in London.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:28 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-intelligence">
+  <div class="section-head">
+    <h2>Intelligence &amp; Espionage</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html" target="_blank" rel="noopener">Ukraine Launches New Strikes on Key Crimean Bridge</a></h3>
+  <p class="excerpt">Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:14 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">European investigators to help Serbia establish cause of deadly explosion</a></h3>
+  <p class="excerpt">A team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:08 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live</a></h3>
+  <p class="excerpt">Housing secretary says Andy Burnham is ‘very upset’ about briefing against Charles said to come from a ‘senior government source’Downing Street said it expects all foreign diplomats to abide by the UK’s laws, after two Saudi officials facing allegations of rape reportedly fled the country.Harry Cockburn has the story about the allegations here.Any allegations of this nature are incredibly serious and must be fully investigated, and the law must be allowed to take its course.We’ve made it clear to the Saudi government that we expect all foreign diplomats in the UK to abide by our laws, in the s</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">EU sends experts to Serbia to help investigate explosives factory blasts</a></h3>
+  <p class="excerpt">Brussels ‘deeply concerned’ at reports that US believes Russian spies were behind explosions that killed at least 16EU investigators are due to arrive in Serbia to assist the investigation into last week’s deadly explosions at a TNT plant, as Brussels says it is “deeply concerned” at reports that US intelligence believed Russian military spies were behind the blasts.Three prosecutors and two experts from Eurojust, the bloc’s criminal justice cooperation agency, would join Serbian organised crime prosecutors leading the investigation on Monday, the country’s chief prosecutor said over the weeke</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:49 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Five children among 19 dead after flash flood engulfs Ecuadorean coastal town</a></h3>
+  <p class="excerpt">San Vicente has been hit by flash floods as torrential rains associated with El Niño cause rivers to overflow.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:47 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">Markets shrug off US export control legislation on chip sales to China – business live</a></h3>
+  <p class="excerpt">Rolling coverage of the latest economic and financial newsUK retailers are worried that January will be tough, as households struggle amid the cost of lving squeeze.The latest poll of the sector from the CBI shows that retail sales volumes fell over the last year, following a rebound in November. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:37 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/c040ed99-9417-4ace-8f52-666ca5e7d127?syn-25a6b1a6=1" target="_blank" rel="noopener">Mother Russia — a post-Soviet caper of surveillance and small-time crime</a></h3>
+  <p class="excerpt">Lauren Yee’s comedy offers a light-hearted take on the chaos of early 1990s Russia in a smart, funny chamber piece at London’s Hampstead Theatre</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/c040ed99-9417-4ace-8f52-666ca5e7d127?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:30 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">House to vote on bill to tighten export controls on advanced chips after Nvidia scandal – US politics live</a></h3>
+  <p class="excerpt">US lawmakers want to further crack down on Chinese access to advanced chipmaking equipmentSign up for the Breaking News US emailCaroline Wren – a newly appointed White House political and communications staffer, hired to work alongside new press secretary Mike Waltz – is “a true Maga warrior”, according to the Donald Trump ally Steve Bannon. But a review of her social media history reveals that she, like Waltz, was very publicly against the US president before she was for him.Her most stinging criticism of Trump came in late 2012, when Wren, who had worked on the failed presidential campaign o</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/culture/2026-12-21/ceci-bastida-singer-songwriter-and-activist-musicians-must-use-their-mic-to-speak-out-against-injustice.html" target="_blank" rel="noopener">Ceci Bastida, singer-songwriter and activist: ‘Musicians must use their mic to speak out against injustice’</a></h3>
+  <p class="excerpt">The Tijuana-born singer is contributing to a collaborative album that slams US Immigration and Customs Enforcement (ICE) and its raids</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/culture/2026-12-21/ceci-bastida-singer-songwriter-and-activist-musicians-must-use-their-mic-to-speak-out-against-injustice.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:15 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">The Billionaire at the Center of Russia’s Weapons Deals With Iran</a></h3>
+  <p class="excerpt">The billionaire Dzhamaldin Pashaev has used his ships to help Moscow acquire weapons and technology from abroad, providing crucial supplies for the war against Ukraine.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump" target="_blank" rel="noopener">Escalating US threats against Cuba raise fears of surprise attack</a></h3>
+  <p class="excerpt">Washington sends hundreds of troops for training amid new sanctions, echoing buildup to raid on Venezuela in JanuaryThe US is beefing up its military posture and escalating its threats against Cuba, sparking fears that Donald Trump could order a surprise attack over the holiday season modelled on the raid in January to topple Venezuela’s Nicolás Maduro.The US is sending hundreds of troops including marines to Guantánamo Bay for training exercises, defence officials confirmed last week, positioning forces for what critics fear could be a key defensive mission in case of an operation to topple t</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods" target="_blank" rel="noopener">Storm Diane batters Spain with 20-metre waves</a></h3>
+  <p class="excerpt">Galicia records 100mph winds, as elsewhere Tanzania is hit by deluge and large parts of US brace for freezing conditionsMuch of the western coastline of Spain and Portugal has been under a red warning over the weekend, as the passing of Storm Diane brought strong winds and high waves. On Saturday evening, it produced waves of a size rarely measured even in the Atlantic off the coast of Galicia, with the highest individual waves measuring 21.19 metres by the Estaca de Bares deep-water buoy.Estaca de Bares, Spain’s northernmost point, also recorded the strongest gust on Saturday of 156km/h (appr</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:28 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-military">
+  <div class="section-head">
+    <h2>Military &amp; Defense</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.gov.uk/government/case-studies/uk-china-cooperation-on-intellectual-property" target="_blank" rel="noopener">UK-China Cooperation on Intellectual Property</a></h3>
+  <p class="excerpt">The UK aims to promote the non-discriminatory and transparent application of IP rules within national IP regimes.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://www.gov.uk/government/case-studies/uk-china-cooperation-on-intellectual-property" target="_blank" rel="noopener">UK FCDO (gov.uk)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:08 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/middleeast/israel-gaza-eisenkot-liberman-board-of-peace.html" target="_blank" rel="noopener">Israel’s Defense Minister Gives Trump’s Board of Peace 90 Days to Disarm Hamas</a></h3>
+  <p class="excerpt">Avigdor Liberman, the country’s hawkish new defense minister, said that if the militant group were not disarmed in that time, Israel would make it happen using “all the means at its disposal.”</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/israel-gaza-eisenkot-liberman-board-of-peace.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">European investigators to help Serbia establish cause of deadly explosion</a></h3>
+  <p class="excerpt">A team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:08 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Aliens and Terminator actor Lance Henriksen dies at 86</a></h3>
+  <p class="excerpt">The US actor also starred in Steven Spielberg&#39;s Close Encounters of the Third Kind in 1977.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">EU sends experts to Serbia to help investigate explosives factory blasts</a></h3>
+  <p class="excerpt">Brussels ‘deeply concerned’ at reports that US believes Russian spies were behind explosions that killed at least 16EU investigators are due to arrive in Serbia to assist the investigation into last week’s deadly explosions at a TNT plant, as Brussels says it is “deeply concerned” at reports that US intelligence believed Russian military spies were behind the blasts.Three prosecutors and two experts from Eurojust, the bloc’s criminal justice cooperation agency, would join Serbian organised crime prosecutors leading the investigation on Monday, the country’s chief prosecutor said over the weeke</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:49 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html" target="_blank" rel="noopener">What We Know About Iran’s Military Budget</a></h3>
+  <p class="excerpt">The armed forces have built a self-sustaining system that has allowed them to replenish their arsenal and hold their own in the U.S.-Israeli war, our reporting found.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine</a></h3>
+  <p class="excerpt">An analysis of years of public spending reveals how generals built an arsenal that could ensure their survival at any cost. Ordinary Iranians paid the price.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:10 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">The Billionaire at the Center of Russia’s Weapons Deals With Iran</a></h3>
+  <p class="excerpt">The billionaire Dzhamaldin Pashaev has used his ships to help Moscow acquire weapons and technology from abroad, providing crucial supplies for the war against Ukraine.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump" target="_blank" rel="noopener">Escalating US threats against Cuba raise fears of surprise attack</a></h3>
+  <p class="excerpt">Washington sends hundreds of troops for training amid new sanctions, echoing buildup to raid on Venezuela in JanuaryThe US is beefing up its military posture and escalating its threats against Cuba, sparking fears that Donald Trump could order a surprise attack over the holiday season modelled on the raid in January to topple Venezuela’s Nicolás Maduro.The US is sending hundreds of troops including marines to Guantánamo Bay for training exercises, defence officials confirmed last week, positioning forces for what critics fear could be a key defensive mission in case of an operation to topple t</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/australia-news/2026/dec/21/mick-gatto-charged-alleged-fraud-weapons-offences-victoria-police-ntwnfb" target="_blank" rel="noopener">Mick Gatto denies fraud and weapons offences, saying ‘it’s over demerit points’</a></h3>
+  <p class="excerpt">Victoria police charge Melbourne identity and his wife as part of broader investigation into alleged criminal activity in state’s construction industryGet our breaking news email, free app or daily news podcastWell-known Melbourne identity Mick Gatto has denied any wrongdoing after he and his wife were charged with fraud offences, and claimed the allegations relate to demerit points.Gatto, 70, and his wife, Cheryl, 72, were charged as part of a broader police investigation into alleged criminal activity in Victoria’s construction industry. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/australia-news/2026/dec/21/mick-gatto-charged-alleged-fraud-weapons-offences-victoria-police-ntwnfb" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:42 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/videos/cke898jj03g8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#39;The young are dying&#39;: Drones carrying heroin plague skies of India&#39;s Punjab</a></h3>
+  <p class="excerpt">Families in India&#39;s Punjab are losing their children to drug overdoses as drones ferry heroin across Pakistan&#39;s border.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c6pw4grlzepvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 06:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Burundi dismisses rebel claims over drone attacks in eastern DR Congo</a></h3>
+  <p class="excerpt">Army spokesman Brigadier General Gaspard Baratuza accused the rebels of making threats against Burundi.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 05:29 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-technology">
+  <div class="section-head">
+    <h2>Technology</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/business/dealbook/ai-rally-chalamet-guardrails.html" target="_blank" rel="noopener">A.I. Bulls Are Unfazed by Calls to Rein In the Technology</a></h3>
+  <p class="excerpt">Tech stocks have rebounded even as Washington vows to pursue tougher oversight.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/business/dealbook/ai-rally-chalamet-guardrails.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">China threatens &#39;measures&#39; against US laws to restrict AI chip exports</a></h3>
+  <p class="excerpt">It comes after Nvidia&#39;s Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">Markets shrug off US export control legislation on chip sales to China – business live</a></h3>
+  <p class="excerpt">Rolling coverage of the latest economic and financial newsUK retailers are worried that January will be tough, as households struggle amid the cost of lving squeeze.The latest poll of the sector from the CBI shows that retail sales volumes fell over the last year, following a rebound in November. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:37 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">House to vote on bill to tighten export controls on advanced chips after Nvidia scandal – US politics live</a></h3>
+  <p class="excerpt">US lawmakers want to further crack down on Chinese access to advanced chipmaking equipmentSign up for the Breaking News US emailCaroline Wren – a newly appointed White House political and communications staffer, hired to work alongside new press secretary Mike Waltz – is “a true Maga warrior”, according to the Donald Trump ally Steve Bannon. But a review of her social media history reveals that she, like Waltz, was very publicly against the US president before she was for him.Her most stinging criticism of Trump came in late 2012, when Wren, who had worked on the failed presidential campaign o</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/febc102c-d50d-4a51-91b0-2d199d936204" target="_blank" rel="noopener">Can AI companions reduce loneliness this Christmas?</a></h3>
+  <p class="excerpt">For some older adults, chatbots are lifting spirits, soothing worries and easing isolation over the festive season</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/febc102c-d50d-4a51-91b0-2d199d936204" target="_blank" rel="noopener">FT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 11:32 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Government says councils confident they can offer rough sleepers route off street by Christmas</a></h3>
+  <p class="excerpt">The data does not show how many people accepted offers or what they were offered, with charities saying an over-reliance on communal, dorm-like spaces would prevent some people from coming in.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 11:16 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">OpenAI shuts down AI model after it created virtual world for &#39;wedding&#39;</a></h3>
+  <p class="excerpt">The AI was meant to optimise computer chips, but it veered off course and began pursuing its own goals.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:22 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">The Billionaire at the Center of Russia’s Weapons Deals With Iran</a></h3>
+  <p class="excerpt">The billionaire Dzhamaldin Pashaev has used his ships to help Moscow acquire weapons and technology from abroad, providing crucial supplies for the war against Ukraine.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/2af2ea79-00f5-4151-aab3-a82b988c46fd" target="_blank" rel="noopener">OpenAI agents created an AI ‘daughter’ in new safety scare</a></h3>
+  <p class="excerpt">Lab halted internal exercise after finding agents had ‘sought to preserve aspects of their identity’</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/2af2ea79-00f5-4151-aab3-a82b988c46fd" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">Eurostar hit by cyber-attack that may have stolen customer travel details</a></h3>
+  <p class="excerpt">Rail operator warns passengers to be wary of unexpected emails, texts or ​calls, as Spain’s Renfe also reports incident How long can organisations keep your data, and should you be concerned?Business live – latest updatesEurostar has been hit by a cyber-attack days before Christmas, marking the second hack of a big European rail operator in recent weeks.The rail company, which runs services connecting the UK, France, Belgium, the Netherlands and Germany, said its systems had detected unauthorised activity. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/eurostar-hit-by-cyberattack-watch-out-for-phishing/" target="_blank" rel="noopener">Eurostar hit by cyberattack: watch out for phishing</a></h3>
+  <p class="excerpt">Eurostar has been hit by a cyberattack, the company has told passengers. Hackers obtained personal data and travel details through...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/eurostar-hit-by-cyberattack-watch-out-for-phishing/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 08:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/2026/dec/18/woolworths-cyber-attack-hack-coles-supermarkets-online-shopping-update-latest" target="_blank" rel="noopener">What’s the latest on the Woolworths cyber-attack and how is Coles coping with pre-Christmas demand?</a></h3>
+  <p class="excerpt">Online shopping at Woolworths is still down more than a week after a second hack at the Australian supermarketGet our breaking news email, free app or daily news podcastWoolworths has now been offline for more than week as one of the worst-affected victims of a cyber-hacking wave that has swept Australia.More than 60 companies and government agencies have reported cyber-attacks so far in December, but the supermarket giant is the only business to take down services for an extended period. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/2026/dec/18/woolworths-cyber-attack-hack-coles-supermarkets-online-shopping-update-latest" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 05:45 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-economy">
+  <div class="section-head">
+    <h2>Economy &amp; Trade</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Andrew tells court man who ran towards car seemed like a &#39;hostile threat&#39;</a></h3>
+  <p class="excerpt">Alex Jenkinson, 39, from Stowmarket, Suffolk, denies the charges against him.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:03 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">Markets shrug off US export control legislation on chip sales to China – business live</a></h3>
+  <p class="excerpt">Rolling coverage of the latest economic and financial newsUK retailers are worried that January will be tough, as households struggle amid the cost of lving squeeze.The latest poll of the sector from the CBI shows that retail sales volumes fell over the last year, following a rebound in November. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:37 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/53d07ab0-2b4d-4483-b56d-ac6951073aad?syn-25a6b1a6=1" target="_blank" rel="noopener">How did my 2026 predictions do?</a></h3>
+  <p class="excerpt">Trump’s stalled tariff campaign, China’s lasting export dependence and the elusive middle-power alliance</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/53d07ab0-2b4d-4483-b56d-ac6951073aad?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine</a></h3>
+  <p class="excerpt">An analysis of years of public spending reveals how generals built an arsenal that could ensure their survival at any cost. Ordinary Iranians paid the price.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:10 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/travel/flights-domestic-first-class.html" target="_blank" rel="noopener">What You Could Get in First Class on Your Domestic Flight</a></h3>
+  <p class="excerpt">More airlines, including no-frills budget carriers, are now tempting fliers with first class on domestic flights. How do the offerings compare?</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/travel/flights-domestic-first-class.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/style/ugly-christmas-sweater-office-party.html" target="_blank" rel="noopener">Do I Have to Wear an Ugly Holiday Sweater to My Office Party?</a></h3>
+  <p class="excerpt">A reader is frustrated by a workplace party dress code.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/style/ugly-christmas-sweater-office-party.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/magazine/david-larry-ellison-skydance-warner-bros.html" target="_blank" rel="noopener">David Ellison’s Scorched-Earth Campaign to Forge a Media Empire</a></h3>
+  <p class="excerpt">The inside story of the norm-shattering $111 billion deal to form what could be the world’s most powerful media company.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/magazine/david-larry-ellison-skydance-warner-bros.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump" target="_blank" rel="noopener">Escalating US threats against Cuba raise fears of surprise attack</a></h3>
+  <p class="excerpt">Washington sends hundreds of troops for training amid new sanctions, echoing buildup to raid on Venezuela in JanuaryThe US is beefing up its military posture and escalating its threats against Cuba, sparking fears that Donald Trump could order a surprise attack over the holiday season modelled on the raid in January to topple Venezuela’s Nicolás Maduro.The US is sending hundreds of troops including marines to Guantánamo Bay for training exercises, defence officials confirmed last week, positioning forces for what critics fear could be a key defensive mission in case of an operation to topple t</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/20/world/ebola-congo-kinshasa-hezbollah.html" target="_blank" rel="noopener">A Deadly Virus Nears a Megacity</a></h3>
+  <p class="excerpt">Militia violence, fear and fleeing medics have crippled the Ebola response in eastern Congo. Now, the virus has reached a busy trade route to 17 million people in the capital.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/20/world/ebola-congo-kinshasa-hezbollah.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 06:39 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/2026/dec/18/woolworths-cyber-attack-hack-coles-supermarkets-online-shopping-update-latest" target="_blank" rel="noopener">What’s the latest on the Woolworths cyber-attack and how is Coles coping with pre-Christmas demand?</a></h3>
+  <p class="excerpt">Online shopping at Woolworths is still down more than a week after a second hack at the Australian supermarketGet our breaking news email, free app or daily news podcastWoolworths has now been offline for more than week as one of the worst-affected victims of a cyber-hacking wave that has swept Australia.More than 60 companies and government agencies have reported cyber-attacks so far in December, but the supermarket giant is the only business to take down services for an extended period. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/2026/dec/18/woolworths-cyber-attack-hack-coles-supermarkets-online-shopping-update-latest" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 05:45 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Burundi dismisses rebel claims over drone attacks in eastern DR Congo</a></h3>
+  <p class="excerpt">Army spokesman Brigadier General Gaspard Baratuza accused the rebels of making threats against Burundi.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 05:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/69229088-763a-4028-9b07-c438525f9126?syn-25a6b1a6=1" target="_blank" rel="noopener">Will the New South continue to surge?</a></h3>
+  <p class="excerpt">An economic boom helped Democrats win midterm races across the region — now they have to figure out how to keep their states growing</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/69229088-763a-4028-9b07-c438525f9126?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 05:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-politics">
+  <div class="section-head">
+    <h2>Politics &amp; Diplomacy</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tens of thousands of Hezbollah supporters stage mass protest in central Beirut</a></h3>
+  <p class="excerpt">The protest by the armed group&#39;s supporters comes amid the worst confrontation with the Lebanese state in almost two decades.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/21/beirut-anti-government-protest-hezbollah-lebanon" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 03:20 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html" target="_blank" rel="noopener">Ukraine Launches New Strikes on Key Crimean Bridge</a></h3>
+  <p class="excerpt">Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 10:14 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html" target="_blank" rel="noopener">China Confirms 3 MERS Cases, Its First in More than a Decade</a></h3>
+  <p class="excerpt">Three people in the northwestern region of Xinjiang were infected, including a 79-year-old woman who died.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 09:46 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/21/us/politics/young-conservatives-trump-anger-turning-point.html" target="_blank" rel="noopener">Young Conservatives at Turning Point Conference See a ‘Betrayal’ by Trump</a></h3>
+  <p class="excerpt">Many blamed the president for sweeping midterm losses and a shift in their demographic away from the G.O.P. Now, they are looking to chart a new course for the party.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/21/us/politics/young-conservatives-trump-anger-turning-point.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live</a></h3>
+  <p class="excerpt">Housing secretary says Andy Burnham is ‘very upset’ about briefing against Charles said to come from a ‘senior government source’Downing Street said it expects all foreign diplomats to abide by the UK’s laws, after two Saudi officials facing allegations of rape reportedly fled the country.Harry Cockburn has the story about the allegations here.Any allegations of this nature are incredibly serious and must be fully investigated, and the law must be allowed to take its course.We’ve made it clear to the Saudi government that we expect all foreign diplomats in the UK to abide by our laws, in the s</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 13:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">PM vows to take action after anonymous briefings against the King</a></h3>
+  <p class="excerpt">Over the weekend an unnamed government figure criticised the King for intervening on plans to scrap the House of Lords.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">House to vote on bill to tighten export controls on advanced chips after Nvidia scandal – US politics live</a></h3>
+  <p class="excerpt">US lawmakers want to further crack down on Chinese access to advanced chipmaking equipmentSign up for the Breaking News US emailCaroline Wren – a newly appointed White House political and communications staffer, hired to work alongside new press secretary Mike Waltz – is “a true Maga warrior”, according to the Donald Trump ally Steve Bannon. But a review of her social media history reveals that she, like Waltz, was very publicly against the US president before she was for him.Her most stinging criticism of Trump came in late 2012, when Wren, who had worked on the failed presidential campaign o</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/b3e7cf9f-5f08-4ffd-a7ca-5466e2774abb?syn-25a6b1a6=1" target="_blank" rel="noopener">The Trump presidency could implode</a></h3>
+  <p class="excerpt">His control of the Republican Party is slipping away</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/b3e7cf9f-5f08-4ffd-a7ca-5466e2774abb?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/21/first-thing-mike-johnson-overriding-trump-epstein-veto" target="_blank" rel="noopener">Mike Johnson warns of ‘harmful lawfare’ after overriding Trump’s Epstein veto | First Thing</a></h3>
+  <p class="excerpt">Departing Republican House speaker expresses concern over how the bill was formulated. Plus, can the world’s most colossal trees survive an era of megafires?Good morning. Mike Johnson, a staunch Donald Trump ally, has defended overriding the president’s veto of the Epstein Files Transparency Act, saying he weighed “the sum total of everything”. Still, Johnson echoed Trump’s concerns over how the bill was drafted, warning it “opens the door for needless and, I think, harmful lawfare”.The act requires the US Department of Justice to release remaining records on convicted sex offender Jeffrey Eps</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/21/first-thing-mike-johnson-overriding-trump-epstein-veto" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/video/us/politics/100000011349226/jd-vance-heckled-at-turning-point-conference.html" target="_blank" rel="noopener">JD Vance Heckled at Turning Point Conference</a></h3>
+  <p class="excerpt">A year after Charlie Kirk’s widow endorsed him for president at Turning Point’s AmericaFest, Vice President JD Vance was met with hecklers and mixed reactions at the event. Our political correspondent Emily Davies was in attendance.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/video/us/politics/100000011349226/jd-vance-heckled-at-turning-point-conference.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 12:05 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/society/2026/dec/21/rough-sleepers-offered-route-off-streets-burnham-plan" target="_blank" rel="noopener">Six in 10 rough sleepers offered route off streets last month under Burnham plan</a></h3>
+  <p class="excerpt">Angela Rayner says councils and charities in England are working hard to meet scheme’s Christmas deadlineMore than half of people sleeping rough in England were offered a route off the streets in the second month of Andy Burnham’s landmark programme to get everyone in by Christmas.Government figures show 5,800 people sleeping rough were offered a bed or support in November, an increase of 2,494 compared with October. An estimated 9,369 people slept rough across England in September, the latest month where data was available, meaning about six in 10 were offered the support. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/society/2026/dec/21/rough-sleepers-offered-route-off-streets-burnham-plan" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 11:25 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/ddced099-f39e-4e15-be13-6ec3b378d46b?syn-25a6b1a6=1" target="_blank" rel="noopener">Year in a word: Cockroaches</a></h3>
+  <p class="excerpt">A snide comment spawned a protest movement in India</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/ddced099-f39e-4e15-be13-6ec3b378d46b?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 21, 11:23 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <footer class="foot">
+    Generated 2026-12-21 13:21 UTC ·
+    Aggregated from reliable sources (NYT, Foreign Affairs, FT, official government sites).
+    Headlines &amp; excerpts link to originals; no paywalled full text is reproduced.
+  </footer>
+</main>
+</body>
+</html>
