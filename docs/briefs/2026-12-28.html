@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Brief — Monday, 28 December 2026</title>
+<style>
+  /* New York Times–inspired: white background, serif headlines, hairline rules,
+     sans-serif labels, minimal color. */
+  :root {
+    --bg: #ffffff;
+    --text: #121212;        /* near-black body */
+    --muted: #666666;       /* bylines / meta */
+    --faint: #999999;
+    --rule: #e2e2e2;        /* hairline dividers */
+    --rule-strong: #121212; /* section top rules */
+    --link: #326891;        /* NYT link blue, used sparingly */
+    --official: #9a6a00;    /* restrained gold-brown */
+    --wire: #326891;
+    --analysis: #6a4c93;
+    --serif: Georgia, "Times New Roman", "Times", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--serif); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 90px; }
+
+  /* Masthead — centered serif wordmark with black rules above/below. */
+  header.masthead { background: var(--bg); border-bottom: 1px solid var(--text);
+    padding: 14px 24px 0; }
+  .masthead-inner { max-width: 960px; margin: 0 auto; }
+  .brand { text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--text);
+    margin-bottom: 8px; }
+  .brand .kicker { font-family: var(--sans); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .brand h1 { font-family: var(--serif); font-weight: 700; margin: 4px 0 2px;
+    font-size: 40px; letter-spacing: -.01em; line-height: 1.05; }
+  .brand .date { font-family: var(--sans); color: var(--muted); font-size: 12.5px;
+    letter-spacing: .02em; }
+  .nav { display: flex; gap: 20px; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    padding: 8px 0 10px; }
+  .nav a { color: var(--text); font-weight: 600; }
+  .nav a:hover { color: var(--link); }
+
+  /* Links-only / status banner — quiet, italic serif. */
+  .banner { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: 10px 0; margin: 18px 0 6px; color: var(--muted); font-size: 14px;
+    font-style: italic; }
+
+  /* Executive summary — a boxed "lede" with a sans label. */
+  .exec { border: 1px solid var(--text); padding: 22px 24px; margin: 24px 0 8px; }
+  .exec h2 { font-family: var(--sans); margin: 0 0 10px; font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700; }
+  .exec p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; }
+  .exec p:last-child { margin-bottom: 0; }
+  .exec .ir { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px; }
+  .exec .ir h3 { font-family: var(--sans); margin: 0 0 6px; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--analysis); font-weight: 700; }
+  .exec .ir p { font-size: 16px; }
+
+  /* Section fronts — serif head with a strong black rule above (NYT section style). */
+  section.topic { margin: 34px 0 0; }
+  .section-head { border-top: 2px solid var(--rule-strong); padding-top: 8px; margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 10px; }
+  .section-head h2 { font-family: var(--serif); margin: 0; font-size: 22px; font-weight: 700;
+    letter-spacing: -.01em; }
+  .section-head .count { font-family: var(--sans); color: var(--faint); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em; }
+  .section-brief { font-style: italic; color: #333; padding: 6px 0 2px; margin: 6px 0;
+    font-size: 15px; border-left: 3px solid var(--rule-strong); padding-left: 12px; }
+
+  /* Story cards — serif headline, hairline divider, sans meta. */
+  .card { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .card:last-child { border-bottom: none; }
+  .card h3 { font-family: var(--serif); margin: 0 0 5px; font-size: 20px; font-weight: 700;
+    line-height: 1.25; letter-spacing: -.005em; }
+  .card h3 a { color: var(--text); }
+  .card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .card .ai { margin: 4px 0 6px; font-size: 15px; color: #333; line-height: 1.5; }
+  .card .excerpt { margin: 4px 0 6px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-family: var(--sans); font-size: 12px; margin-top: 5px; color: var(--faint); }
+
+  /* Tier labels — small uppercase sans, a dot of color, no boxes. */
+  .badge { font-family: var(--sans); font-size: 10.5px; letter-spacing: .07em;
+    text-transform: uppercase; font-weight: 700; display: inline-flex; align-items: center; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block; margin-right: 5px; background: currentColor; }
+  .badge.official { color: var(--official); }
+  .badge.wire { color: var(--wire); }
+  .badge.analysis { color: var(--analysis); }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--sans); }
+  .sources a { color: var(--muted); }
+  .sources a:hover { color: var(--link); text-decoration: underline; }
+  .sources a::after { content: "·"; margin-left: 6px; color: var(--faint); }
+  .sources a:last-child::after { content: ""; }
+
+  /* Country watch — bordered cards with serif titles. */
+  .country-group { margin-top: 30px; }
+  .country-group > h2 { font-family: var(--sans); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700;
+    border-bottom: 1px solid var(--rule-strong); padding-bottom: 6px; }
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px; margin-top: 14px; }
+  .country-card { border: 1px solid var(--rule); padding: 14px 16px; }
+  .country-card h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .country-card ul { margin: 0; padding: 0; list-style: none; }
+  .country-card li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 15px;
+    line-height: 1.35; }
+  .country-card li:first-child { border-top: none; }
+  .country-card li a { color: var(--text); }
+  .country-card li a:hover { text-decoration: underline; }
+
+  /* Archive + table of contents. */
+  .archive-list { list-style: none; padding: 0; margin: 22px 0; }
+  .archive-list li { padding: 14px 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--serif); font-size: 19px; }
+  .archive-list li a:hover { text-decoration: underline; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 4px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+  .toc a { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    font-weight: 600; }
+  .toc a:hover { color: var(--link); }
+
+  footer.foot { font-family: var(--sans); color: var(--faint); font-size: 11.5px; margin-top: 56px;
+    padding-top: 18px; border-top: 1px solid var(--rule); line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 30px; }
+    .exec p { font-size: 16px; }
+    .card h3 { font-size: 18px; }
+    .country-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="kicker">Diplomat Daily Briefing</span>
+      <h1>Today's Brief</h1>
+      <span class="date">Monday, 28 December 2026 · 181 articles across 167 stories</span>
+    </div>
+    <nav class="nav">
+  <a href="../index.html">Dashboard</a>
+  <a href="../archive.html">Archive</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="banner">AI summaries unavailable (401 Invalid bearer token (request_id: req_011CiUJDJYPZxoCS4VaGRRwC, path: /v1/messages, type: authentication_error)) — showing links only.</div>
+
+
+  <h2 id="country-watch" style="margin-top:24px;font-size:20px;border-bottom:2px solid var(--rule-strong);padding-bottom:6px;">Country Profiles</h2>
+  <section class="topic" id="ctry-switzerland">
+  <div class="section-head">
+    <h2>Switzerland</h2>
+    <span class="count">3 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261228/swiss-washing-can-you-trust-swiss-online-retailers" target="_blank" rel="noopener">&#39;Swiss washing&#39;: Can you trust &#39;Swiss&#39; online retailers?</a></h3>
+  <p class="excerpt">Buying items online on sites that end with &#39;ch&#39; tends to reassure consumers that the company is located in Switzerland. But is the designation legitimate, or just a ruse to give shoppers a false sense of security?</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261228/swiss-washing-can-you-trust-swiss-online-retailers" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261228/where-can-you-fly-to-from-switzerland-in-2027" target="_blank" rel="noopener">Where can you fly to from Switzerland in 2027?</a></h3>
+  <p class="excerpt">New Year means new travel opportunities. Here&#39;s where you can fly to from Swiss airports in 2027.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261228/where-can-you-fly-to-from-switzerland-in-2027" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:26 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261228/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-265" target="_blank" rel="noopener">Today in Switzerland: A roundup of the latest news on Monday</a></h3>
+  <p class="excerpt">Data shows the world&#39;s six most expensive cities are all in Switzerland; Graubünden officials accuse Zurich of &#39;snatching&#39; US tourists from ski resorts; and more news in our Monday roundup.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261228/today-in-switzerland-a-roundup-of-the-latest-news-on-monday-265" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:56 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_kingdom">
+  <div class="section-head">
+    <h2>United Kingdom</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma" target="_blank" rel="noopener">Bayer to resume early UK access to cancer drugs after VAT lifted</a></h3>
+  <p class="excerpt">Treasury decision to lift tax on free ‘innovative treatments’ comes as UK seeks to attract pharma investmentThe drug company Bayer has said it will start accepting new patients again on a scheme to give free early access to medicines, after the government removed VAT charges following lobbying from the industry.The German pharmaceutical and agricultural chemicals company said it would be able to give out certain cancer drugs in the UK free of charge after the government changed tax laws in October to prevent VAT being charged on medicines donated free of charge. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:22 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK &#39;concerned&#39; after US military strike on Cuba</a></h3>
+  <p class="excerpt">US President Donald Trump says Monday&#39;s strike on Havana was to destroy Cuba&#39;s &#34;offensive drone and missile program&#34;.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:51 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba" target="_blank" rel="noopener">UK expresses ‘concern’ over US strike on Cuba without condemning Trump’s actions</a></h3>
+  <p class="excerpt">Labour MPs and Lib Dem leader Ed Davey call on PM to condemn strike as breach of international lawUS attacks Cuba – latest updatesWhy has US attacked Cuba and what might happen next?The UK government has expressed “concern” about the US strike on Cuba, saying it is “vital to uphold international law”. The statement stopped short of condemning the US actions or accusing Donald Trump of violating international law, as France’s Emmanuel Macron has done.MPs from across the political spectrum have urged Andy Burnham to go further in calling out the attacks as illegal. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:32 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/28/london-exodus-of-residents-oecd-andy-burnham" target="_blank" rel="noopener">London has had biggest exodus of residents among big global capitals, says OECD</a></h3>
+  <p class="excerpt">Economist calls for Andy Burnham to back city’s revival after net loss of 1.8 million people to other parts of UKLondon has experienced the largest exodus of residents among capital cities in the industrialised world since 2006, the Organisation for Economic Co-operation and Development has found.There was a net loss of about 1.8 million domestic residents to the rest of the UK between 2006 and 2025, including more than 130,000 in the year to mid-2025 alone, according to the OECD report, as the city’s housing costs outweighed the benefits of its higher average income. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/28/london-exodus-of-residents-oecd-andy-burnham" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:14 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/stay-away-ads-made-some-brits-keener-to-visit-amsterdam/" target="_blank" rel="noopener">“Stay Away” ads made some Brits keener to visit Amsterdam</a></h3>
+  <p class="excerpt">Amsterdam&amp;#8217;s 2023 &amp;#8220;Stay Away&amp;#8221; campaign, which aimed to deter British tourists from coming to the capital and causing trouble through...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/stay-away-ads-made-some-brits-keener-to-visit-amsterdam/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 11:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/093f20a8-586c-462e-8c21-f03f5028ea5e?syn-25a6b1a6=1" target="_blank" rel="noopener">Tories plan pension overhaul to ‘unleash’ investment in UK stocks</a></h3>
+  <p class="excerpt">Party wants to give individual pension savers greater choice</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/093f20a8-586c-462e-8c21-f03f5028ea5e?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/9038969f-1aec-44cf-a1e8-52c6a3c5db9b?syn-25a6b1a6=1" target="_blank" rel="noopener">London house prices set to fall further in 2027, according to FT poll</a></h3>
+  <p class="excerpt">High mortgage rates could weigh on demand in the capital, which other UK regions have outperformed for years</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/9038969f-1aec-44cf-a1e8-52c6a3c5db9b?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/d8989d32-b61d-472d-9beb-707413363beb" target="_blank" rel="noopener">Botched mis-selling redress harms UK reputation</a></h3>
+  <p class="excerpt">FCA must be seen to be holding those responsible for car finance compensation fiasco to account</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/d8989d32-b61d-472d-9beb-707413363beb" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 05:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_states">
+  <div class="section-head">
+    <h2>United States</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://news.un.org/feed/view/en/story/2026/12/1169080" target="_blank" rel="noopener">Increasing attacks against LGBTIQ+ people harm us all: UN rights chief</a></h3>
+  <p class="excerpt">Increasing persecution of lesbian, gay, bisexual, transgender, queer and intersex people (LGBTIQ+) is a danger to all people, the UN High Commissioner for Human Rights said on Monday.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://news.un.org/feed/view/en/story/2026/12/1169080" target="_blank" rel="noopener">UN News</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says he will not sign bill that puts tight limits on AI chip exports</a></h3>
+  <p class="excerpt">Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Global Economy</a>
+      <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.dutchnews.nl/2026/12/trump-refuses-to-sign-chip-bill-hitting-asml-but-wont-block-it/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">Singapore Charges Megaspeed in Nvidia Chip Diversion Case</a></h3>
+  <p class="excerpt">The city-state is under mounting pressure to demonstrate that it is not a conduit for advanced American technology that Washington is trying to keep out of China’s hands.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">NYT Asia Pacific</a>
+      <a href="https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">Here’s What World Leaders Are Saying About the U.S. Strike on Cuba</a></h3>
+  <p class="excerpt">Allies and adversaries largely condemned the attack and urged restraint, with some saying that the strikes violated international law.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e?syn-25a6b1a6=1" target="_blank" rel="noopener">US attacks Havana naval base in escalation of pressure campaign</a></h3>
+  <p class="excerpt">Cuba denounces ‘limited but completely unjustified attack’</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:38 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" rel="noopener">Live Updates: U.S. Attack on Cuba Targets Drones and Missiles, Trump Says</a></h3>
+  <p class="excerpt">President Trump said Cuba’s weapons could endanger the United States, though analysts said it was unclear how much of a threat they posed. Cuba rejected the U.S. rationale and said it had severed diplomatic ties with Washington.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-missile-program-threat-us.html" target="_blank" rel="noopener">Unclear if Cuba’s Drone Program Could Threaten U.S., Experts Say</a></h3>
+  <p class="excerpt">The administration has cited Cuba’s drone and missile program to justify its strike.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-missile-program-threat-us.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:34 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Why has the US struck Cuba and what do we know so far?</a></h3>
+  <p class="excerpt">Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:23 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-netherlands">
+  <div class="section-head">
+    <h2>Netherlands</h2>
+    <span class="count">5 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/dutch-housing-update-whats-new-for-home-buyers-in-2027/" target="_blank" rel="noopener">Dutch housing update: what’s new for home buyers in 2027?</a></h3>
+  <p class="excerpt">As the year draws to a close, this is a good moment to catch up on the main housing news...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/dutch-housing-update-whats-new-for-home-buyers-in-2027/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/stay-away-ads-made-some-brits-keener-to-visit-amsterdam/" target="_blank" rel="noopener">“Stay Away” ads made some Brits keener to visit Amsterdam</a></h3>
+  <p class="excerpt">Amsterdam&amp;#8217;s 2023 &amp;#8220;Stay Away&amp;#8221; campaign, which aimed to deter British tourists from coming to the capital and causing trouble through...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/stay-away-ads-made-some-brits-keener-to-visit-amsterdam/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 11:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/almost-two-thirds-of-dutch-back-fireworks-ban-poll-finds/" target="_blank" rel="noopener">Almost two-thirds of Dutch back fireworks ban, poll finds</a></h3>
+  <p class="excerpt">Almost two-thirds of people in the Netherlands support the national ban on fireworks, according to a survey released days before...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/almost-two-thirds-of-dutch-back-fireworks-ban-poll-finds/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 09:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/rats-in-the-kitchen-33-amsterdam-food-outlets-shut-this-year/" target="_blank" rel="noopener">Rats in the kitchen: 33 Amsterdam food outlets shut this year</a></h3>
+  <p class="excerpt">Food safety inspectors in Amsterdam have shut down 33 food outlets this year because of rat infestations, according to figures...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/rats-in-the-kitchen-33-amsterdam-food-outlets-shut-this-year/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 09:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/christmas-2026-was-second-warmest-ever-recorded/" target="_blank" rel="noopener">Christmas 2026 was second warmest ever recorded</a></h3>
+  <p class="excerpt">Christmas in the Netherlands this year was the joint second warmest since records began in 1901, according to weather website...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/christmas-2026-was-second-warmest-ever-recorded/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 10:07 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <div class="country-group">
+    <h2>Regional neighbors</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Russia</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">Singapore Charges Megaspeed in Nvidia Chip Diversion Case</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html" target="_blank" rel="noopener">Will Serbia’s New Government Take On Russia?</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/brazil-russia-swap-leticia-villar-sergey-cherkasov.html" target="_blank" rel="noopener">Russia Frees Beach Soccer Star to Return to Brazil</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Iran</h3>
+  <ul>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/c63ee1yv4gy0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Couple in Iran sign open letter appealing for help</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation" target="_blank" rel="noopener">Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html" target="_blank" rel="noopener">Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks" target="_blank" rel="noopener">Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Great powers</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>China</h3>
+  <ul>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says he will not sign bill that puts tight limits on AI chip exports</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">Singapore Charges Megaspeed in Nvidia Chip Diversion Case</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html" target="_blank" rel="noopener">Taiwan Rejects Trump’s Claim that Island is Part of China</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/d1900b3b-a396-4892-883f-167e61ee9f54?syn-25a6b1a6=1" target="_blank" rel="noopener">Rising Chinese import prices threaten Europe’s cheap goods dividend</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>European Union</h3>
+  <ul>
+    <li>
+      <a href="https://www.ft.com/content/d1900b3b-a396-4892-883f-167e61ee9f54?syn-25a6b1a6=1" target="_blank" rel="noopener">Rising Chinese import prices threaten Europe’s cheap goods dividend</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>France</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/27/world/africa/cameroon-crowd-crush-concert-tiakola.html" target="_blank" rel="noopener">At Least 21 Killed in Crush Before French Rapper’s Concert in Cameroon</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba" target="_blank" rel="noopener">UK expresses ‘concern’ over US strike on Cuba without condemning Trump’s actions</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california" target="_blank" rel="noopener">Sikh temple shooting in northern California injures at least six</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/28/world/europe/nicolas-demorand-bipolar-radio.html" target="_blank" rel="noopener">France Woke Up to Nicolas Demorand for Years. Then He Revealed His Secret.</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Germany</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma" target="_blank" rel="noopener">Bayer to resume early UK access to cancer drugs after VAT lifted</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Middle East</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Israel</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/28/israel-detention-palestinian-activist-mahdi-tounsi" target="_blank" rel="noopener">Israeli court upholds detention of Palestinian peace activist without trial</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza" target="_blank" rel="noopener">Monday briefing: ‘It doesn’t feel like a ceasefire’ – the reality of daily life in Gaza</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html" target="_blank" rel="noopener">Netanyahu-Led Unrest Poses Early Test for Israel’s New Government</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah" target="_blank" rel="noopener">Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Saudi Arabia</h3>
+  <ul>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Two women killed by intercepted Houthi missile debris in Riyadh, officials say</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+
+  <section class="topic" id="sec-ir_theory">
+  <div class="section-head">
+    <h2>International Relations — Theory &amp; Analysis</h2>
+    <span class="count">3 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/united-states/truth-commission-trumps-foreign-policy" target="_blank" rel="noopener">A Truth Commission for Trump’s Foreign Policy</a></h3>
+  <p class="excerpt">What America can learn from transitional justice efforts elsewhere.</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/united-states/truth-commission-trumps-foreign-policy" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 04:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/china/americas-untapped-advantage-africa" target="_blank" rel="noopener">America’s Untapped Advantage in Africa</a></h3>
+  <p class="excerpt">How Washington Can Challenge China’s Mineral Dominance</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/china/americas-untapped-advantage-africa" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 04:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/" target="_blank" rel="noopener">Ukraine’s Medics Are Innovating on the Battlefield While U.S. Military Medicine Is Missing in Action</a></h3>
+  <p class="excerpt">Over four years of total war, Ukraine has become the world&amp;#8217;s most compelling and consequential test bed for battlefield medicine. Old-school military tactics have merged with drones and AI to increase battlefield lethality, while attacks on military medics, civilian hospitals, and population centers have compounded the strain on Ukraine&amp;#8217;s medical infrastructure. This existential crisis forced Ukraine&amp;#8217;s military and civilian healthcare systems to collaborate closely, ultimately spurring dramatic innovation. The battlefields of Gaza, Lebanon, and Israel reinforce the extraordin</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:30 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-conflicts">
+  <div class="section-head">
+    <h2>Conflicts &amp; Security</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says he will not sign bill that puts tight limits on AI chip exports</a></h3>
+  <p class="excerpt">Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Global Economy</a>
+      <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.dutchnews.nl/2026/12/trump-refuses-to-sign-chip-bill-hitting-asml-but-wont-block-it/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">Was 2026 the year that bitcoin ran out of hype? | Nils Pratley</a></h3>
+  <p class="excerpt">Conditions were ostensibly great for the cryptocurrency, and yet it lost almost half of its value in dollar termsFinancial conditions, you might think, were terrific for bitcoin in 2026. If the cryptocurrency is meant to be a store of value in this uncertain world of currency debasement, inflation, reckless government spending and general geopolitical turmoil, the newsflow was excellent.The International Monetary Fund continued to warn of the profligate ways of the US government and said global debt-to-GDP ratios were at their highest level since the second world war. Energy prices and on-off </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:15 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction" target="_blank" rel="noopener">Democratic and Republican lawmakers condemn ‘unprovoked’ US airstrikes on Cuba</a></h3>
+  <p class="excerpt">US lawmakers respond with bipartisan dismay after the attack was launched without congressional authorizationUS attacks Cuba – live updatesUS lawmakers were reacting to US airstrikes on Cuba with initial bipartisan dismay as Democrats and some Republicans expressed condemnation that the attack in the early hours of Monday was launched without congressional authorization.Ruben Gallego, a Democratic congressman and military veteran who represents Arizona said on social media that Donald Trump “and his family won’t be the ones fighting this stupid war. It’ll be the poor kids from working-class co</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">First Thing: Trump says US has attacked Cuba</a></h3>
+  <p class="excerpt">President claimed strike to eliminate ‘offensive drone and missile program’ was ‘completely successful’. Plus: powerful storm poised to hit US east coastGood morning.Donald Trump has said the ⁠US ​military launched a “precision strike” on Cuba to “eliminate” the country’s drone and missile program.What has Trump said about the strikes? “Our strike on Cuba was completely successful, and all offensive weapons, of which ⁠there were many, have been eliminated and destroyed,” Trump posted on Truth Social, adding that a military facility and a naval shipyard were ​hit.How did we get here? Speculatio</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK &#39;concerned&#39; after US military strike on Cuba</a></h3>
+  <p class="excerpt">US President Donald Trump says Monday&#39;s strike on Havana was to destroy Cuba&#39;s &#34;offensive drone and missile program&#34;.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:51 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html" target="_blank" rel="noopener">Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress</a></h3>
+  <p class="excerpt">The military operation, undertaken without congressional authorization, sets up another fight over presidential war powers just days before Democrats take control of Congress.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:49 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh" target="_blank" rel="noopener">Ousted prime minister Sheikh Hasina denied entry into Bangladesh</a></h3>
+  <p class="excerpt">Former leader attempts to return from India despite facing death sentence, as fresh political violence erupts in BangladeshBangladesh’s ousted prime minister Sheikh Hasina has been turned back at the country’s border with India, thwarting an attempt to return after more than two years in exile.A senior political aide to Bangladesh’s prime minister, Tarique Rahman, told the Guardian on Monday that Hasina had attempted to cross the border after completing departure formalities on the Indian side but had not entered Bangladeshi territory. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:06 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation" target="_blank" rel="noopener">Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation</a></h3>
+  <p class="excerpt">Greens leader David Shoebridge condemns ‘criminal’ attack as protests set for Sydney, Melbourne, Brisbane and PerthGet our breaking news email, free app or daily news podcastRallies in support of Cuba are planned in several Australian cities after US president Donald Trump celebrated “precision strikes” on Havana to “eliminate” the country’s drone and missile program.Federal politicians warned about the dangers of Australia’s US alliance, with the Greens leader, David Shoebridge, describing the strikes as “another criminal act” by the US military following its protracted campaign with Iran. Co</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html" target="_blank" rel="noopener">Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks</a></h3>
+  <p class="excerpt">The joint letter from early December sought to cut out intermediaries and move beyond the “status quo of neither peace nor war,” U.S. officials said.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:09 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond" target="_blank" rel="noopener">Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond</a></h3>
+  <p class="excerpt">Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader interventionUS attacks Cuba – latest updatesDonald Trump is ready for a war with Cuba, saying the US is “locked and loaded” after strikes on the port of Havana that marked the most direct attack on the island’s communist government since John F Kennedy backed the failed Bay of Pigs invasion of 1961.And despite US voters’ anger over the war in Iran and ensuing economic fallout, the attack signalled that Trump will double down on his aggressive foreign policy as he enters the lame-duck era of his final</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 11:09 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html" target="_blank" rel="noopener">Taiwan Rejects Trump’s Claim that Island is Part of China</a></h3>
+  <p class="excerpt">President Trump had referred to Taiwan as “China” as he warned that a bill that tightened controls on the sale of advanced A.I. chips to China would be dangerous.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza" target="_blank" rel="noopener">Monday briefing: ‘It doesn’t feel like a ceasefire’ – the reality of daily life in Gaza</a></h3>
+  <p class="excerpt">In today’s newsletter: Behind the headlines about Israel’s three-year military offensive are ordinary people trying to survive. Here, one resident tells their storyGood morning. Israel’s three-year military campaign has made daily life in Gaza nearly impossible. More than two-thirds of its housing has been damaged or destroyed. Its environment has been so polluted by heavy metals and asbestos released during bombardment, and by rivers of sewage caused by the destruction of its wastewater system, that a joint report by Oxfam and the Conflict and Environment Observatory recently described the Ga</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 06:40 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-intelligence">
+  <div class="section-head">
+    <h2>Intelligence &amp; Espionage</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">Here’s What World Leaders Are Saying About the U.S. Strike on Cuba</a></h3>
+  <p class="excerpt">Allies and adversaries largely condemned the attack and urged restraint, with some saying that the strikes violated international law.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/trump-cuba-leader.html" target="_blank" rel="noopener">Why Trump has Struggled to Find a Compliant New Leader in Cuba</a></h3>
+  <p class="excerpt">Administration officials have pressed spy agencies to identify a potential leader who could take power.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/trump-cuba-leader.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:27 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">Was 2026 the year that bitcoin ran out of hype? | Nils Pratley</a></h3>
+  <p class="excerpt">Conditions were ostensibly great for the cryptocurrency, and yet it lost almost half of its value in dollar termsFinancial conditions, you might think, were terrific for bitcoin in 2026. If the cryptocurrency is meant to be a store of value in this uncertain world of currency debasement, inflation, reckless government spending and general geopolitical turmoil, the newsflow was excellent.The International Monetary Fund continued to warn of the profligate ways of the US government and said global debt-to-GDP ratios were at their highest level since the second world war. Energy prices and on-off </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:15 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction" target="_blank" rel="noopener">Democratic and Republican lawmakers condemn ‘unprovoked’ US airstrikes on Cuba</a></h3>
+  <p class="excerpt">US lawmakers respond with bipartisan dismay after the attack was launched without congressional authorizationUS attacks Cuba – live updatesUS lawmakers were reacting to US airstrikes on Cuba with initial bipartisan dismay as Democrats and some Republicans expressed condemnation that the attack in the early hours of Monday was launched without congressional authorization.Ruben Gallego, a Democratic congressman and military veteran who represents Arizona said on social media that Donald Trump “and his family won’t be the ones fighting this stupid war. It’ll be the poor kids from working-class co</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">First Thing: Trump says US has attacked Cuba</a></h3>
+  <p class="excerpt">President claimed strike to eliminate ‘offensive drone and missile program’ was ‘completely successful’. Plus: powerful storm poised to hit US east coastGood morning.Donald Trump has said the ⁠US ​military launched a “precision strike” on Cuba to “eliminate” the country’s drone and missile program.What has Trump said about the strikes? “Our strike on Cuba was completely successful, and all offensive weapons, of which ⁠there were many, have been eliminated and destroyed,” Trump posted on Truth Social, adding that a military facility and a naval shipyard were ​hit.How did we get here? Speculatio</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/society/2026/dec/28/labour-darren-jones-apocalypse-app-stockpile-be-ready" target="_blank" rel="noopener">Labour’s Darren Jones creates ‘apocalypse app’ to help people stockpile</a></h3>
+  <p class="excerpt">Ex-minister says government’s Be Ready campaign was motivation for app but he also wants to show potential of AIThe former cabinet minister Darren Jones has built an “apocalypse app” that lists preparations people should make for emergencies, saying he was concerned about increasing cyber-attacks.Jones, who was chief secretary to the prime minister under Keir Starmer, said he built the app within a few hours using an AI tool to help people build shopping lists and complete tasks to help prepare for natural disasters, cyber-attacks or blackouts. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/society/2026/dec/28/labour-darren-jones-apocalypse-app-stockpile-be-ready" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/opinion/2026-12-28/a-family-portrait-of-the-attack-on-cuba.html" target="_blank" rel="noopener">A family portrait of the attack on Cuba</a></h3>
+  <p class="excerpt">All this celebration worries me, especially because, whatever happens, the burden of the coming hours, days and weeks will fall on a people who are on their own</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/opinion/2026-12-28/a-family-portrait-of-the-attack-on-cuba.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:28 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation" target="_blank" rel="noopener">Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation</a></h3>
+  <p class="excerpt">Greens leader David Shoebridge condemns ‘criminal’ attack as protests set for Sydney, Melbourne, Brisbane and PerthGet our breaking news email, free app or daily news podcastRallies in support of Cuba are planned in several Australian cities after US president Donald Trump celebrated “precision strikes” on Havana to “eliminate” the country’s drone and missile program.Federal politicians warned about the dangers of Australia’s US alliance, with the Greens leader, David Shoebridge, describing the strikes as “another criminal act” by the US military following its protracted campaign with Iran. Co</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/business/dealbook/year-in-deals.html" target="_blank" rel="noopener">Big Deals Dominated 2026. Can 2027 Repeat That Success?</a></h3>
+  <p class="excerpt">Giant takeovers and I.P.O.s, largely tied to the artificial intelligence boom, helped drive the year in deal-making. But major challenges loom.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/business/dealbook/year-in-deals.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html" target="_blank" rel="noopener">Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks</a></h3>
+  <p class="excerpt">The joint letter from early December sought to cut out intermediaries and move beyond the “status quo of neither peace nor war,” U.S. officials said.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:09 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/us/politics/rubio-28-speculation-highlights-a-more-political-era-at-the-state-department.html" target="_blank" rel="noopener">Rubio ’28 Speculation Highlights a More Political Era at the State Department</a></h3>
+  <p class="excerpt">After long being the domain of relatively nonpartisan figures, the office of secretary of state has recently become a perch for ambitious politicians.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/us/politics/rubio-28-speculation-highlights-a-more-political-era-at-the-state-department.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:03 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html" target="_blank" rel="noopener">A.I. Images Have Destroyed the Social Institution of Photography</a></h3>
+  <p class="excerpt">Pictures produced by artificial intelligence may be stupid, trite, dubious. Do not treat them lightly: They are fueling the greatest rupture of our visual culture in 200 years.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:02 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-military">
+  <div class="section-head">
+    <h2>Military &amp; Defense</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">Here’s What World Leaders Are Saying About the U.S. Strike on Cuba</a></h3>
+  <p class="excerpt">Allies and adversaries largely condemned the attack and urged restraint, with some saying that the strikes violated international law.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles</a></h3>
+  <p class="excerpt">Ukraine&#39;s leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 23:05 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/27/world/africa/cameroon-crowd-crush-concert-tiakola.html" target="_blank" rel="noopener">At Least 21 Killed in Crush Before French Rapper’s Concert in Cameroon</a></h3>
+  <p class="excerpt">Fans were lining up to see the rapper Tiakola at a stadium in the capital, Yaoundé, when chaos broke out.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/world/africa/cameroon-crowd-crush-concert-tiakola.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 21:06 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" rel="noopener">Live Updates: U.S. Attack on Cuba Targets Drones and Missiles, Trump Says</a></h3>
+  <p class="excerpt">President Trump said Cuba’s weapons could endanger the United States, though analysts said it was unclear how much of a threat they posed. Cuba rejected the U.S. rationale and said it had severed diplomatic ties with Washington.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-missile-program-threat-us.html" target="_blank" rel="noopener">Unclear if Cuba’s Drone Program Could Threaten U.S., Experts Say</a></h3>
+  <p class="excerpt">The administration has cited Cuba’s drone and missile program to justify its strike.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-missile-program-threat-us.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:34 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Why has the US struck Cuba and what do we know so far?</a></h3>
+  <p class="excerpt">Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:23 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction" target="_blank" rel="noopener">Democratic and Republican lawmakers condemn ‘unprovoked’ US airstrikes on Cuba</a></h3>
+  <p class="excerpt">US lawmakers respond with bipartisan dismay after the attack was launched without congressional authorizationUS attacks Cuba – live updatesUS lawmakers were reacting to US airstrikes on Cuba with initial bipartisan dismay as Democrats and some Republicans expressed condemnation that the attack in the early hours of Monday was launched without congressional authorization.Ruben Gallego, a Democratic congressman and military veteran who represents Arizona said on social media that Donald Trump “and his family won’t be the ones fighting this stupid war. It’ll be the poor kids from working-class co</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:04 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">First Thing: Trump says US has attacked Cuba</a></h3>
+  <p class="excerpt">President claimed strike to eliminate ‘offensive drone and missile program’ was ‘completely successful’. Plus: powerful storm poised to hit US east coastGood morning.Donald Trump has said the ⁠US ​military launched a “precision strike” on Cuba to “eliminate” the country’s drone and missile program.What has Trump said about the strikes? “Our strike on Cuba was completely successful, and all offensive weapons, of which ⁠there were many, have been eliminated and destroyed,” Trump posted on Truth Social, adding that a military facility and a naval shipyard were ​hit.How did we get here? Speculatio</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK &#39;concerned&#39; after US military strike on Cuba</a></h3>
+  <p class="excerpt">US President Donald Trump says Monday&#39;s strike on Havana was to destroy Cuba&#39;s &#34;offensive drone and missile program&#34;.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:51 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html" target="_blank" rel="noopener">Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress</a></h3>
+  <p class="excerpt">The military operation, undertaken without congressional authorization, sets up another fight over presidential war powers just days before Democrats take control of Congress.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:49 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/dd340af7-5b38-408c-b66c-db241ef2b1b5?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump to speak after US strike on Cuba</a></h3>
+  <p class="excerpt">Assault on Havana’s drone and missile programme capped months-long pressure campaign</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/dd340af7-5b38-408c-b66c-db241ef2b1b5?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:48 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-western-hemisphere.html" target="_blank" rel="noopener">Cuba Strike Is Trump’s Latest Western Hemisphere Power Play</a></h3>
+  <p class="excerpt">The United States has used military force to assert dominance in the region, including by capturing Venezuela’s leader and launching deadly boat strikes.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-western-hemisphere.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:35 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-technology">
+  <div class="section-head">
+    <h2>Technology</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says he will not sign bill that puts tight limits on AI chip exports</a></h3>
+  <p class="excerpt">Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Global Economy</a>
+      <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.dutchnews.nl/2026/12/trump-refuses-to-sign-chip-bill-hitting-asml-but-wont-block-it/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">Singapore Charges Megaspeed in Nvidia Chip Diversion Case</a></h3>
+  <p class="excerpt">The city-state is under mounting pressure to demonstrate that it is not a conduit for advanced American technology that Washington is trying to keep out of China’s hands.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">NYT Asia Pacific</a>
+      <a href="https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/society/2026/dec/28/labour-darren-jones-apocalypse-app-stockpile-be-ready" target="_blank" rel="noopener">Labour’s Darren Jones creates ‘apocalypse app’ to help people stockpile</a></h3>
+  <p class="excerpt">Ex-minister says government’s Be Ready campaign was motivation for app but he also wants to show potential of AIThe former cabinet minister Darren Jones has built an “apocalypse app” that lists preparations people should make for emergencies, saying he was concerned about increasing cyber-attacks.Jones, who was chief secretary to the prime minister under Keir Starmer, said he built the app within a few hours using an AI tool to help people build shopping lists and complete tasks to help prepare for natural disasters, cyber-attacks or blackouts. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/society/2026/dec/28/labour-darren-jones-apocalypse-app-stockpile-be-ready" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/business/dealbook/year-in-deals.html" target="_blank" rel="noopener">Big Deals Dominated 2026. Can 2027 Repeat That Success?</a></h3>
+  <p class="excerpt">Giant takeovers and I.P.O.s, largely tied to the artificial intelligence boom, helped drive the year in deal-making. But major challenges loom.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/business/dealbook/year-in-deals.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/food/2026/dec/28/bakers-bemoan-impossible-cake-designs-inspired-by-ai" target="_blank" rel="noopener">Bakers bemoan impossible cake designs inspired by AI</a></h3>
+  <p class="excerpt">With more customers using AI for inspiration, cake-makers are finding it increasingly hard to meet clients’ expectationsFrom glassy glazing to gravity-defying tiers, maximalist cakes have long thrived in the Instagram era.But now a growing number of bakers are reaching their wits’ end after being bombarded with impossible briefs thanks to customers using AI to mock up their dream cakes. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/food/2026/dec/28/bakers-bemoan-impossible-cake-designs-inspired-by-ai" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html" target="_blank" rel="noopener">A.I. Images Have Destroyed the Social Institution of Photography</a></h3>
+  <p class="excerpt">Pictures produced by artificial intelligence may be stupid, trite, dubious. Do not treat them lightly: They are fueling the greatest rupture of our visual culture in 200 years.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html" target="_blank" rel="noopener">Taiwan Rejects Trump’s Claim that Island is Part of China</a></h3>
+  <p class="excerpt">President Trump had referred to Taiwan as “China” as he warned that a bill that tightened controls on the sale of advanced A.I. chips to China would be dangerous.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b?syn-25a6b1a6=1" target="_blank" rel="noopener">Amazon AI health assistant duped into helping list own bugs and errors</a></h3>
+  <p class="excerpt">Researchers were able to manipulate the tool to identify vulnerabilities in its code that could be tapped by hackers</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/c9n77mk86jr7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Public sector workers can&#39;t afford pay cuts - TUC</a></h3>
+  <p class="excerpt">Paul Nowak told the BBC that the PM would fail to give employees promised &#34;breathing space&#34;, unless he &#34;put more money on the pockets of working people&#34;.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/c9n77mk86jr7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 04:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/videos/cm700qxlwqylo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Astronauts complete six-hour spacewalk to fix faulty pump on ISS</a></h3>
+  <p class="excerpt">Anil Menon and Joshua Kutryk spent several hours trying to fix a faulty pump on the International Space Station.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/videos/cm700qxlwqylo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 19:07 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de?syn-25a6b1a6=1" target="_blank" rel="noopener">AI debt insurance cost surges to record level</a></h3>
+  <p class="excerpt">The cost of credit default swaps has risen throughout the year, reaching new highs in recent weeks</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 17:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/23/magazine/ai-hacking-infrastructure-swarms.html" target="_blank" rel="noopener">The Biggest Threat From A.I. May Be to the Infrastructure of Daily Life</a></h3>
+  <p class="excerpt">It’s never been easier for A.I.-enabled hackers to attack the daily infrastructure we take for granted.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/23/magazine/ai-hacking-infrastructure-swarms.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 16:40 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-economy">
+  <div class="section-head">
+    <h2>Economy &amp; Trade</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">Singapore Charges Megaspeed in Nvidia Chip Diversion Case</a></h3>
+  <p class="excerpt">The city-state is under mounting pressure to demonstrate that it is not a conduit for advanced American technology that Washington is trying to keep out of China’s hands.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/business/singapore-megaspeed-charges.html" target="_blank" rel="noopener">NYT Asia Pacific</a>
+      <a href="https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/2f9cd935-d954-4388-a47b-aebe8bca650d?syn-25a6b1a6=1" target="_blank" rel="noopener">US college athletes get a lesson in unequal economics</a></h3>
+  <p class="excerpt">Claiming that the spirit of ‘amateur’ sports justifies different rules is hard to square when there is so much money at stake</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/2f9cd935-d954-4388-a47b-aebe8bca650d?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:19 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">Was 2026 the year that bitcoin ran out of hype? | Nils Pratley</a></h3>
+  <p class="excerpt">Conditions were ostensibly great for the cryptocurrency, and yet it lost almost half of its value in dollar termsFinancial conditions, you might think, were terrific for bitcoin in 2026. If the cryptocurrency is meant to be a store of value in this uncertain world of currency debasement, inflation, reckless government spending and general geopolitical turmoil, the newsflow was excellent.The International Monetary Fund continued to warn of the profligate ways of the US government and said global debt-to-GDP ratios were at their highest level since the second world war. Energy prices and on-off </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:15 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/28/london-exodus-of-residents-oecd-andy-burnham" target="_blank" rel="noopener">London has had biggest exodus of residents among big global capitals, says OECD</a></h3>
+  <p class="excerpt">Economist calls for Andy Burnham to back city’s revival after net loss of 1.8 million people to other parts of UKLondon has experienced the largest exodus of residents among capital cities in the industrialised world since 2006, the Organisation for Economic Co-operation and Development has found.There was a net loss of about 1.8 million domestic residents to the rest of the UK between 2006 and 2025, including more than 130,000 in the year to mid-2025 alone, according to the OECD report, as the city’s housing costs outweighed the benefits of its higher average income. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/28/london-exodus-of-residents-oecd-andy-burnham" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:14 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism" target="_blank" rel="noopener">‘It never ended’: former imperial powers accused of perpetuating colonialism</a></h3>
+  <p class="excerpt">Ex-colonisers continue to benefit from international debt system that subjugates poorer counties, new book arguesColonialism did not end with independence but has been perpetuated through international debt and economic relationships that continue to benefit former imperial powers, according to a new book.In Prisoners of Empire: How Former Colonies Were Set Up to Fail, Amal Chatterjee examines the links between today’s global economy and colonialism. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond" target="_blank" rel="noopener">Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond</a></h3>
+  <p class="excerpt">Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader interventionUS attacks Cuba – latest updatesDonald Trump is ready for a war with Cuba, saying the US is “locked and loaded” after strikes on the port of Havana that marked the most direct attack on the island’s communist government since John F Kennedy backed the failed Bay of Pigs invasion of 1961.And despite US voters’ anger over the war in Iran and ensuing economic fallout, the attack signalled that Trump will double down on his aggressive foreign policy as he enters the lame-duck era of his final</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 11:09 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/business/nvidia-retail-investors.html" target="_blank" rel="noopener">How One Trader Tried to Ride Out the Nvidia Storm</a></h3>
+  <p class="excerpt">Retail investors like Daniel Clay have poured into the stock market in recent years. Some have been getting a harsh lesson in the risks that come with that.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/business/nvidia-retail-investors.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 10:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military/the-us-takeover-of-cubas-economy-has-been-underway-for-months" target="_blank" rel="noopener">The U.S. takeover of Cuba’s economy has been underway for months.</a></h3>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military/the-us-takeover-of-cubas-economy-has-been-underway-for-months" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 07:37 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/6fe2e0e5-6612-485b-ab2c-5d618b9a4ded?syn-25a6b1a6=1" target="_blank" rel="noopener">The year the UK’s hottest retirement trade cooled</a></h3>
+  <p class="excerpt">Pension risk transfer deals have looked less appetising to US private capital giants facing higher prices and squeezed profit margins</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/6fe2e0e5-6612-485b-ab2c-5d618b9a4ded?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/992fce09-dec7-4c4d-83ca-2202b2c031af?syn-25a6b1a6=1" target="_blank" rel="noopener">China puts brakes on infrastructure spending splurge</a></h3>
+  <p class="excerpt">Slowdown in investment comes as world’s second-largest economy relies heavily on exports for growth</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/992fce09-dec7-4c4d-83ca-2202b2c031af?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/2a4a58d4-2a8e-44d8-a56b-89603085c293?syn-25a6b1a6=1" target="_blank" rel="noopener">Gold’s volatile year wreaks havoc on India’s $100bn bullion loan market</a></h3>
+  <p class="excerpt">Plummeting price forces margin calls on millions of borrowers and adds to consumer stress in world’s most populous economy</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/2a4a58d4-2a8e-44d8-a56b-89603085c293?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 02:39 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/27/us/politics/congress-cuba-war.html" target="_blank" rel="noopener">Lawmakers Warn Trump Against Military Action in Cuba</a></h3>
+  <p class="excerpt">As the United States toils to find a way out of its war with Iran, Democrats and some Republicans say Cuba poses no immediate threat.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/congress-cuba-war.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 01:13 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-politics">
+  <div class="section-head">
+    <h2>Politics &amp; Diplomacy</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html" target="_blank" rel="noopener">Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says</a></h3>
+  <p class="excerpt">Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town with great fanfare but could not cross into her homeland.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/ce88ac63-65c9-454a-8104-867a8dd953ef?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:12 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says he will not sign bill that puts tight limits on AI chip exports</a></h3>
+  <p class="excerpt">Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Global Economy</a>
+      <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.dutchnews.nl/2026/12/trump-refuses-to-sign-chip-bill-hitting-asml-but-wont-block-it/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 08:29 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">Here’s What World Leaders Are Saying About the U.S. Strike on Cuba</a></h3>
+  <p class="excerpt">Allies and adversaries largely condemned the attack and urged restraint, with some saying that the strikes violated international law.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Serbia&#39;s student-led movement declares victory in presidential election</a></h3>
+  <p class="excerpt">Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 03:10 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/27/world/africa/cameroon-crowd-crush-concert-tiakola.html" target="_blank" rel="noopener">At Least 21 Killed in Crush Before French Rapper’s Concert in Cameroon</a></h3>
+  <p class="excerpt">Fans were lining up to see the rapper Tiakola at a stadium in the capital, Yaoundé, when chaos broke out.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/27/world/africa/cameroon-crowd-crush-concert-tiakola.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 27, 21:06 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e?syn-25a6b1a6=1" target="_blank" rel="noopener">US attacks Havana naval base in escalation of pressure campaign</a></h3>
+  <p class="excerpt">Cuba denounces ‘limited but completely unjustified attack’</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:38 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" rel="noopener">Live Updates: U.S. Attack on Cuba Targets Drones and Missiles, Trump Says</a></h3>
+  <p class="excerpt">President Trump said Cuba’s weapons could endanger the United States, though analysts said it was unclear how much of a threat they posed. Cuba rejected the U.S. rationale and said it had severed diplomatic ties with Washington.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:35 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military/heres-the-latest" target="_blank" rel="noopener">Here’s the latest.</a></h3>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military/heres-the-latest" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma" target="_blank" rel="noopener">Bayer to resume early UK access to cancer drugs after VAT lifted</a></h3>
+  <p class="excerpt">Treasury decision to lift tax on free ‘innovative treatments’ comes as UK seeks to attract pharma investmentThe drug company Bayer has said it will start accepting new patients again on a scheme to give free early access to medicines, after the government removed VAT charges following lobbying from the industry.The German pharmaceutical and agricultural chemicals company said it would be able to give out certain cancer drugs in the UK free of charge after the government changed tax laws in October to prevent VAT being charged on medicines donated free of charge. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:22 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">Was 2026 the year that bitcoin ran out of hype? | Nils Pratley</a></h3>
+  <p class="excerpt">Conditions were ostensibly great for the cryptocurrency, and yet it lost almost half of its value in dollar termsFinancial conditions, you might think, were terrific for bitcoin in 2026. If the cryptocurrency is meant to be a store of value in this uncertain world of currency debasement, inflation, reckless government spending and general geopolitical turmoil, the newsflow was excellent.The International Monetary Fund continued to warn of the profligate ways of the US government and said global debt-to-GDP ratios were at their highest level since the second world war. Energy prices and on-off </p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:15 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">First Thing: Trump says US has attacked Cuba</a></h3>
+  <p class="excerpt">President claimed strike to eliminate ‘offensive drone and missile program’ was ‘completely successful’. Plus: powerful storm poised to hit US east coastGood morning.Donald Trump has said the ⁠US ​military launched a “precision strike” on Cuba to “eliminate” the country’s drone and missile program.What has Trump said about the strikes? “Our strike on Cuba was completely successful, and all offensive weapons, of which ⁠there were many, have been eliminated and destroyed,” Trump posted on Truth Social, adding that a military facility and a naval shipyard were ​hit.How did we get here? Speculatio</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/us-news/2026/dec/28/first-thing-trump-says-us-has-attacked-cuba" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 14:01 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UK &#39;concerned&#39; after US military strike on Cuba</a></h3>
+  <p class="excerpt">US President Donald Trump says Monday&#39;s strike on Havana was to destroy Cuba&#39;s &#34;offensive drone and missile program&#34;.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 28, 13:51 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <footer class="foot">
+    Generated 2026-12-28 14:40 UTC ·
+    Aggregated from reliable sources (NYT, Foreign Affairs, FT, official government sites).
+    Headlines &amp; excerpts link to originals; no paywalled full text is reproduced.
+  </footer>
+</main>
+</body>
+</html>
