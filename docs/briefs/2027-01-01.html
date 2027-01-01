@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Brief — Friday, 01 January 2027</title>
+<style>
+  /* New York Times–inspired: white background, serif headlines, hairline rules,
+     sans-serif labels, minimal color. */
+  :root {
+    --bg: #ffffff;
+    --text: #121212;        /* near-black body */
+    --muted: #666666;       /* bylines / meta */
+    --faint: #999999;
+    --rule: #e2e2e2;        /* hairline dividers */
+    --rule-strong: #121212; /* section top rules */
+    --link: #326891;        /* NYT link blue, used sparingly */
+    --official: #9a6a00;    /* restrained gold-brown */
+    --wire: #326891;
+    --analysis: #6a4c93;
+    --serif: Georgia, "Times New Roman", "Times", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--serif); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 90px; }
+
+  /* Masthead — centered serif wordmark with black rules above/below. */
+  header.masthead { background: var(--bg); border-bottom: 1px solid var(--text);
+    padding: 14px 24px 0; }
+  .masthead-inner { max-width: 960px; margin: 0 auto; }
+  .brand { text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--text);
+    margin-bottom: 8px; }
+  .brand .kicker { font-family: var(--sans); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .brand h1 { font-family: var(--serif); font-weight: 700; margin: 4px 0 2px;
+    font-size: 40px; letter-spacing: -.01em; line-height: 1.05; }
+  .brand .date { font-family: var(--sans); color: var(--muted); font-size: 12.5px;
+    letter-spacing: .02em; }
+  .nav { display: flex; gap: 20px; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    padding: 8px 0 10px; }
+  .nav a { color: var(--text); font-weight: 600; }
+  .nav a:hover { color: var(--link); }
+
+  /* Links-only / status banner — quiet, italic serif. */
+  .banner { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: 10px 0; margin: 18px 0 6px; color: var(--muted); font-size: 14px;
+    font-style: italic; }
+
+  /* Executive summary — a boxed "lede" with a sans label. */
+  .exec { border: 1px solid var(--text); padding: 22px 24px; margin: 24px 0 8px; }
+  .exec h2 { font-family: var(--sans); margin: 0 0 10px; font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700; }
+  .exec p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; }
+  .exec p:last-child { margin-bottom: 0; }
+  .exec .ir { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px; }
+  .exec .ir h3 { font-family: var(--sans); margin: 0 0 6px; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--analysis); font-weight: 700; }
+  .exec .ir p { font-size: 16px; }
+
+  /* Section fronts — serif head with a strong black rule above (NYT section style). */
+  section.topic { margin: 34px 0 0; }
+  .section-head { border-top: 2px solid var(--rule-strong); padding-top: 8px; margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 10px; }
+  .section-head h2 { font-family: var(--serif); margin: 0; font-size: 22px; font-weight: 700;
+    letter-spacing: -.01em; }
+  .section-head .count { font-family: var(--sans); color: var(--faint); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em; }
+  .section-brief { font-style: italic; color: #333; padding: 6px 0 2px; margin: 6px 0;
+    font-size: 15px; border-left: 3px solid var(--rule-strong); padding-left: 12px; }
+
+  /* Story cards — serif headline, hairline divider, sans meta. */
+  .card { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .card:last-child { border-bottom: none; }
+  .card h3 { font-family: var(--serif); margin: 0 0 5px; font-size: 20px; font-weight: 700;
+    line-height: 1.25; letter-spacing: -.005em; }
+  .card h3 a { color: var(--text); }
+  .card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .card .ai { margin: 4px 0 6px; font-size: 15px; color: #333; line-height: 1.5; }
+  .card .excerpt { margin: 4px 0 6px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-family: var(--sans); font-size: 12px; margin-top: 5px; color: var(--faint); }
+
+  /* Tier labels — small uppercase sans, a dot of color, no boxes. */
+  .badge { font-family: var(--sans); font-size: 10.5px; letter-spacing: .07em;
+    text-transform: uppercase; font-weight: 700; display: inline-flex; align-items: center; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block; margin-right: 5px; background: currentColor; }
+  .badge.official { color: var(--official); }
+  .badge.wire { color: var(--wire); }
+  .badge.analysis { color: var(--analysis); }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--sans); }
+  .sources a { color: var(--muted); }
+  .sources a:hover { color: var(--link); text-decoration: underline; }
+  .sources a::after { content: "·"; margin-left: 6px; color: var(--faint); }
+  .sources a:last-child::after { content: ""; }
+
+  /* Country watch — bordered cards with serif titles. */
+  .country-group { margin-top: 30px; }
+  .country-group > h2 { font-family: var(--sans); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text); font-weight: 700;
+    border-bottom: 1px solid var(--rule-strong); padding-bottom: 6px; }
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px; margin-top: 14px; }
+  .country-card { border: 1px solid var(--rule); padding: 14px 16px; }
+  .country-card h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .country-card ul { margin: 0; padding: 0; list-style: none; }
+  .country-card li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 15px;
+    line-height: 1.35; }
+  .country-card li:first-child { border-top: none; }
+  .country-card li a { color: var(--text); }
+  .country-card li a:hover { text-decoration: underline; }
+
+  /* Archive + table of contents. */
+  .archive-list { list-style: none; padding: 0; margin: 22px 0; }
+  .archive-list li { padding: 14px 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--serif); font-size: 19px; }
+  .archive-list li a:hover { text-decoration: underline; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 4px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+  .toc a { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    font-weight: 600; }
+  .toc a:hover { color: var(--link); }
+
+  footer.foot { font-family: var(--sans); color: var(--faint); font-size: 11.5px; margin-top: 56px;
+    padding-top: 18px; border-top: 1px solid var(--rule); line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 30px; }
+    .exec p { font-size: 16px; }
+    .card h3 { font-size: 18px; }
+    .country-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="kicker">Diplomat Daily Briefing</span>
+      <h1>Today's Brief</h1>
+      <span class="date">Friday, 01 January 2027 · 196 articles across 180 stories</span>
+    </div>
+    <nav class="nav">
+  <a href="../index.html">Dashboard</a>
+  <a href="../archive.html">Archive</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="banner">AI summaries unavailable (401 Invalid bearer token (request_id: req_011CibofwjQN1nfxVxe5KnUK, path: /v1/messages, type: authentication_error)) — showing links only.</div>
+
+
+  <h2 id="country-watch" style="margin-top:24px;font-size:20px;border-bottom:2px solid var(--rule-strong);padding-bottom:6px;">Country Profiles</h2>
+  <section class="topic" id="ctry-spain">
+  <div class="section-head">
+    <h2>Spain</h2>
+    <span class="count">2 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2026/dec/31/spain-goes-all-out-for-solar-as-it-keeps-electricity-prices-low" target="_blank" rel="noopener">Sunny side up: Spain goes all out for solar as it keeps electricity prices low</a></h3>
+  <p class="excerpt">The government has offered innovative tax breaks as home installation of renewables technology has grown rapidly As wars in Ukraine and Iran continue to drive up energy prices Spain has gone all out on making the most of its greatest resource, sunlight, encouraging the use of solar technology by giving people tax breaks if they green their homes.Solar installation increased from a national capacity of 6.3GW in 2018 to 41.7GW in 2025 with solar now surpassing wind. Renewables represent 60% of Spain’s power capacity, resulting in Spain’s electricity prices remaining low and stable during the cur</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2026/dec/31/spain-goes-all-out-for-solar-as-it-keeps-electricity-prices-low" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 15:38 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/climate/2026-12-31/a-race-against-time-to-study-spains-frozen-caves-before-they-disappear-its-a-unique-archive-and-were-going-to-lose-it.html" target="_blank" rel="noopener">A race against time to study Spain’s frozen caves before they disappear: ‘It’s a unique archive, and we’re going to lose it’</a></h3>
+  <p class="excerpt">A team of scientists is attempting to collect the last samples of fossil ice, which contains plant, virus, and bacterial remains dating back thousands of years</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/climate/2026-12-31/a-race-against-time-to-study-spains-frozen-caves-before-they-disappear-its-a-unique-archive-and-were-going-to-lose-it.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 12:42 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-switzerland">
+  <div class="section-head">
+    <h2>Switzerland</h2>
+    <span class="count">5 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20270101/dont-forget-survivors-and-bereaved-mark-swiss-bar-fire-a-year-on" target="_blank" rel="noopener">&#39;Don&#39;t forget&#39;: Survivors and bereaved mark Swiss bar fire a year on</a></h3>
+  <p class="excerpt">Grieving family members and survivors of a Swiss bar fire that killed 41 New Year revellers one year ago paid a moving tribute on Friday to the victims.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20270101/dont-forget-survivors-and-bereaved-mark-swiss-bar-fire-a-year-on" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:25 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#39;A flood of emotions&#39; - One year on from deadly Swiss ski resort fire</a></h3>
+  <p class="excerpt">Survivors and bereaved families gather in Crans-Montana, a year after a blaze which killed 41 people during new year celebrations.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:16 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/51a1277d-bdf7-4604-a83d-5680abcfea41?syn-25a6b1a6=1" target="_blank" rel="noopener">Switzerland’s surplus bankers: unemployment in sector hits record high</a></h3>
+  <p class="excerpt">Collapse of Credit Suisse and adoption of AI reshape jobs market in one of world’s leading financial centres</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/51a1277d-bdf7-4604-a83d-5680abcfea41?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261231/switzerlands-bern-airport-to-expand-flight-options-in-2027" target="_blank" rel="noopener">Switzerland&#39;s Bern airport to expand flight options in 2027</a></h3>
+  <p class="excerpt">When you think of Swiss airports, Zurich, Geneva, and Basel EuroAirport are probably the only ones that come to mind. Not many people are even aware that Bern has an airport of its own as well.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261231/switzerlands-bern-airport-to-expand-flight-options-in-2027" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 12:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.thelocal.ch/20261231/snow-rain-and-high-winds-switzerland-braces-for-a-new-years-storm" target="_blank" rel="noopener">Snow, rain, and high winds: Switzerland braces for a New Year&#39;s storm</a></h3>
+  <p class="excerpt">Weather forecasts say the first day of 2027 will be particularly stormy, with gale-force winds whipping through parts of Switzerland.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.thelocal.ch/20261231/snow-rain-and-high-winds-switzerland-braces-for-a-new-years-storm" target="_blank" rel="noopener">The Local - Switzerland</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 11:05 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_kingdom">
+  <div class="section-head">
+    <h2>United Kingdom</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">Nuclear plant could be built in south Wales without UK government signoff</a></h3>
+  <p class="excerpt">Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concernsA “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US company Last Energy. Last year it began the first new UK licence process for nuclear energy production on a new site, rather than an existing site such a</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london" target="_blank" rel="noopener">US school group that educates children using AI prepares to open London branch</a></h3>
+  <p class="excerpt">Alpha School in US dispenses with traditional teachers and uses screen-based learning with staff ‘guides’A US private school group that replaces teachers with motivational “guides” and boasts of educating children at double speed using AI-powered apps is preparing to open a London branch in 2027.Alpha School, which relies on screen-based learning while charging US students up to £55,000 a year, has been wining and dining groups of prospective parents at upmarket London restaurants, while embarking on a hiring spree to staff its operation. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqwyyn9dxj82o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Second teen charged with 17-year-old&#39;s murder</a></h3>
+  <p class="excerpt">Archie Cruxton was found with stab wounds following a single-car crash in south-east London.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cqwyyn9dxj82o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:16 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/uk-news/2027/jan/01/linguistic-finesse-sentence-that-changed-irish-uk-history-for-ever" target="_blank" rel="noopener">The linguistic finesse of a sentence that changed Irish and UK history for ever</a></h3>
+  <p class="excerpt">New book highlights intense diplomacy and personalities behind declaration that drew line under TroublesThe sentence had 52 words, with numerous sub-clauses, and is now largely forgotten despite saving lives and reshaping the history of Ireland and the United Kingdom.It was tucked into the Downing Street declaration, a joint statement by the British and Irish governments that was announced to the world in December 1993 with a particular audience in mind: the Provisional IRA. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/uk-news/2027/jan/01/linguistic-finesse-sentence-that-changed-irish-uk-history-for-ever" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/6cb19c28-254b-48a2-b46b-c063d8bae547?syn-25a6b1a6=1" target="_blank" rel="noopener">Farage is down but he is not yet out</a></h3>
+  <p class="excerpt">The prospect of him becoming prime minister may have receded, but he can still dance on the British political stage</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/6cb19c28-254b-48a2-b46b-c063d8bae547?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/db1fcb3c-c373-4a75-8dc1-585df36610e9?syn-25a6b1a6=1" target="_blank" rel="noopener">Robotaxis to arrive in London in 2027</a></h3>
+  <p class="excerpt">Long-awaited Transport for London guidance will pave the way for commercial driverless services early in the new year</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/db1fcb3c-c373-4a75-8dc1-585df36610e9?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/60998354-3d75-49d8-a71e-baab61a1eea9?syn-25a6b1a6=1" target="_blank" rel="noopener">Burnham must raise taxes in 2027 to achieve policy goals, warn economists</a></h3>
+  <p class="excerpt">Improved UK outlook will not be enough to spare the prime minister tough choices, FT poll finds</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/60998354-3d75-49d8-a71e-baab61a1eea9?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/246a6272-9e2a-42d8-9c8c-35074f460feb?syn-25a6b1a6=1" target="_blank" rel="noopener">Scottish house prices forecast to rise faster than rest of UK in 2027</a></h3>
+  <p class="excerpt">Sellers’ asking prices will rise 2% in Scotland this year compared with an average decline of 1% across Britain</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/246a6272-9e2a-42d8-9c8c-35074f460feb?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-united_states">
+  <div class="section-head">
+    <h2>United States</h2>
+    <span class="count">8 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://news.un.org/feed/view/en/story/2026/12/1169093" target="_blank" rel="noopener">General Assembly adopts trimmed $3.39 billion budget for 2027</a></h3>
+  <p class="excerpt">Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its&amp;nbsp;budget committee reached consensus following many late nights and “gruelling negotiations”.</p>
+  <div class="meta">
+    <span class="badge official">Official</span>
+
+    <span class="sources">
+      <a href="https://news.un.org/feed/view/en/story/2026/12/1169093" target="_blank" rel="noopener">UN News</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a></h3>
+  <p class="excerpt">The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">US auto suppliers seek a future beyond the car industry as Trump tariffs bite</a></h3>
+  <p class="excerpt">Rising costs and fears of weak demand undermine the president’s drive to revive manufacturing</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#39;Nothing imminent&#39; planned against Iran, Trump says after reports he was weighing strikes</a></h3>
+  <p class="excerpt">President Trump accuses Iran of &#34;misbehaving&#34; after Tehran said it was &#34;locked and loaded&#34; to confront any new aggression.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/5f3fc329-58a8-4fd6-bba2-ca1a603dd800" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 06:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html" target="_blank" rel="noopener">Trump Chooses E.P.A. Administrator Lee Zeldin as Acting Ambassador to the U.N.</a></h3>
+  <p class="excerpt">In a social media post, President Trump said that Mr. Zeldin would begin serving immediately in his new role. He will continue to lead the E.P.A.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.theguardian.com/us-news/2026/dec/31/trump-lee-zeldin-united-nations" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:51 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump to hit Canadian cars with 35% tariff in escalation of trade war</a></h3>
+  <p class="excerpt">US president’s decision draws rebuke from Mark Carney and threatens to inflame affordability crisis</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html" target="_blank" rel="noopener">NYT Business</a>
+      <a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:19 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years</a></h3>
+  <p class="excerpt">The measure locks China, the world’s largest auto exporter, out of the U.S. market until at least 2042.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 10:33 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’</a></h3>
+  <p class="excerpt">Former president gives first message since US strikes, as Donald Trump predicts Castros will leave islandRaúl Castro has expressed confidence that Cubans can “overcome all obstacles” in his first public statement since the US military strikes on Havana.The former president said in a new year message published by state media on Friday that a population “united by duty and principles” could move forward and make 2027 a good year. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:24 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="ctry-netherlands">
+  <div class="section-head">
+    <h2>Netherlands</h2>
+    <span class="count">3 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2027/01/hackers-may-have-data-on-tens-of-thousands-of-job-applicants/" target="_blank" rel="noopener">Hackers may have data on tens of thousands of job applicants</a></h3>
+  <p class="excerpt">Hackers may have stolen the personal details of tens of thousands of people who applied for jobs in the Netherlands,...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2027/01/hackers-may-have-data-on-tens-of-thousands-of-job-applicants/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 09:42 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2027/01/one-dead-dozens-arrested-in-first-new-year-under-fireworks-ban/" target="_blank" rel="noopener">One dead, dozens arrested in first New Year under fireworks ban</a></h3>
+  <p class="excerpt">One man was killed and dozens of people arrested overnight as the Netherlands celebrated its first New Year&amp;#8217;s Eve under...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2027/01/one-dead-dozens-arrested-in-first-new-year-under-fireworks-ban/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 09:36 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2026/12/journalists-in-nl-report-record-threats-and-attacks-in-2026/" target="_blank" rel="noopener">Journalists in NL report record threats and attacks in 2026</a></h3>
+  <p class="excerpt">Journalists in the Netherlands have experienced a record-breaking year for threats, intimidation and violence in 2026, according to press safety...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2026/12/journalists-in-nl-report-record-threats-and-attacks-in-2026/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 13:59 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <div class="country-group">
+    <h2>Regional neighbors</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Turkey</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/world/europe/turkey-bus-crash.html" target="_blank" rel="noopener">Tour Bus Crash in Turkey Kills at Least 23</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tour bus crashes in Turkey, killing 23 and injuring 25</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Russia</h3>
+  <ul>
+    <li>
+      <a href="https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine" target="_blank" rel="noopener">Russia violated New Year ceasefire killing six people, says Ukraine</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years</a>
+    </li>
+    <li>
+      <a href="https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends" target="_blank" rel="noopener">Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/world/europe/ukraine-counteroffensive-operation-whale.html" target="_blank" rel="noopener">Inside Ukraine’s Largest Counteroffensive of the Year</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Iran</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#39;Nothing imminent&#39; planned against Iran, Trump says after reports he was weighing strikes</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-republicans-iran-war-divisions.html" target="_blank" rel="noopener">As Trump Weighs Escalation Against Iran, Some Republicans Warn Him Not to</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Georgia</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/world/europe/turkey-bus-crash.html" target="_blank" rel="noopener">Tour Bus Crash in Turkey Kills at Least 23</a>
+    </li>
+    <li>
+      <a href="https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tour bus crashes in Turkey, killing 23 and injuring 25</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Great powers</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>China</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1" target="_blank" rel="noopener">China calls on AI developers to ‘control extreme risks’</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/5f54d767-743f-487e-995e-a39dcabebdfc?syn-25a6b1a6=1" target="_blank" rel="noopener">Chinese court declares Evergrande onshore unit bankrupt</a>
+    </li>
+    <li>
+      <a href="https://www.ft.com/content/805e6188-5f3a-4556-a073-e886557c3410?syn-25a6b1a6=1" target="_blank" rel="noopener">UN tax chief pushes for global deal on digital services</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Germany</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/world/europe/merz-germany-new-year-speech.html" target="_blank" rel="noopener">Chancellor Friedrich Merz of Germany Delivers New Year’s Speech</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+  <div class="country-group">
+    <h2>Middle East</h2>
+    <div class="country-grid">
+      <div class="country-card">
+  <h3>Israel</h3>
+  <ul>
+    <li>
+      <a href="https://news.un.org/feed/view/en/story/2026/12/1169094" target="_blank" rel="noopener">Gaza farmers slowly return to damaged fields</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">Israeli Strikes Kill 14 People in Gaza, Health Officials Say</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/israel-settlers-protests-violence.html" target="_blank" rel="noopener">How Israeli Settlers and Soccer ‘Ultras’ Are Stoking Violent Protests</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2026/12/31/world/middleeast/iran-planning-israel-us-strikes-khamenei.html" target="_blank" rel="noopener">How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Saudi Arabia</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a>
+    </li>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html" target="_blank" rel="noopener">Attacks Bring War Home to Saudi Arabia’s Capital, Stirring Fear and Resolve</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Qatar</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a>
+    </li>
+  </ul>
+</div>
+
+      <div class="country-card">
+  <h3>Egypt</h3>
+  <ul>
+    <li>
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  </div>
+
+  <section class="topic" id="sec-ir_theory">
+  <div class="section-head">
+    <h2>International Relations — Theory &amp; Analysis</h2>
+    <span class="count">4 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://warontherocks.com/cogs-of-war/old-advice-on-technology-for-a-new-year/" target="_blank" rel="noopener">Old Advice on Technology for a New Year</a></h3>
+  <p class="excerpt">Editor&amp;#8217;s Note:&amp;#160;Cogs of War proudly deals in the specifics of defense technology and the defense industrial base. Our authors dive into legislation, technical specifications, engineering challenges, funding lines, finance, trade regulations, and more. We believe that these details, and the tensions among them, are where much progress lies.That said, when you&amp;#8217;re deep in the specifics, you can lose sight of the big picture. At the end of all these details are human and moral consequences: the difference between the United States and its allies winning or losing a war, or between </p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/cogs-of-war/old-advice-on-technology-for-a-new-year/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 09:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/brazil/new-lula" target="_blank" rel="noopener">A New Lula?</a></h3>
+  <p class="excerpt">The promise and peril of Brazil&#39;s shifting approach to America.</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/brazil/new-lula" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://warontherocks.com/most-read-war-on-the-rocks-articles-of-2026/" target="_blank" rel="noopener">Most Read War on the Rocks Articles of 2026</a></h3>
+  <p class="excerpt">As we bid farewell to 2026, it&amp;#8217;s time to pause and reflect on which stories resonated most with War on the Rocks readers this year. 2026 opened with the American seizure of Nicol&amp;#225;s Maduro in Venezuela, soon followed by war with Iran. It closed out with a new conflict in the Caribbean, with American forces going into action against Cuba in the final days of a busy year. The earlier events dominated our most-read list, from a torpedo attack off Sri Lanka to the Strait of Hormuz and the debate over how the Iran War might end. Readers also favored The post Most Read War on the Rocks Art</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://warontherocks.com/most-read-war-on-the-rocks-articles-of-2026/" target="_blank" rel="noopener">War on the Rocks</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 20:15 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.foreignaffairs.com/russia/imagining-other-russias" target="_blank" rel="noopener">Imagining Other Russias</a></h3>
+  <p class="excerpt">How to mobilize a disenchanted population.</p>
+  <div class="meta">
+    <span class="badge analysis">Analysis</span>
+
+    <span class="sources">
+      <a href="https://www.foreignaffairs.com/russia/imagining-other-russias" target="_blank" rel="noopener">Foreign Affairs</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 03:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-conflicts">
+  <div class="section-head">
+    <h2>Conflicts &amp; Security</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a></h3>
+  <p class="excerpt">The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">US auto suppliers seek a future beyond the car industry as Trump tariffs bite</a></h3>
+  <p class="excerpt">Rising costs and fears of weak demand undermine the president’s drive to revive manufacturing</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine" target="_blank" rel="noopener">Russia violated New Year ceasefire killing six people, says Ukraine</a></h3>
+  <p class="excerpt">Army reports local attacks across frontline, as Zelenskyy praises Ukrainian resolve despite ‘betrayal’ by ‘some people’Russia has violated a New Year ceasefire killing six people, Ukraine said on Friday, as Volodymyr Zelenskyy praised his country’s resolve in the face of Russian aggression, despite what he called “betrayal” by “some people”.The New Year ceasefire is due to end at 9.01pm GMT on Friday. It follows a two-day truce over Christmas, with a third ceasefire due to take place 6-8 January, to coincide with Christmas celebrations in Russia according to the Orthodox calendar. Continue rea</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:26 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump to hit Canadian cars with 35% tariff in escalation of trade war</a></h3>
+  <p class="excerpt">US president’s decision draws rebuke from Mark Carney and threatens to inflame affordability crisis</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html" target="_blank" rel="noopener">NYT Business</a>
+      <a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:19 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html" target="_blank" rel="noopener">Al Jazeera Journalist Killed in Strikes on Sudan Hotel</a></h3>
+  <p class="excerpt">Eltayib Hassan, a cameraman, was among three civilians killed in drone strikes, as clashes between Sudan and Ethiopia risk a wider conflict between the two countries.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 19:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years</a></h3>
+  <p class="excerpt">The measure locks China, the world’s largest auto exporter, out of the U.S. market until at least 2042.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 10:33 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’</a></h3>
+  <p class="excerpt">Former president gives first message since US strikes, as Donald Trump predicts Castros will leave islandRaúl Castro has expressed confidence that Cubans can “overcome all obstacles” in his first public statement since the US military strikes on Havana.The former president said in a new year message published by state media on Friday that a population “united by duty and principles” could move forward and make 2027 a good year. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2027-01-01/between-loyalty-and-subordination-2026-the-year-that-colombia-once-again-looked-to-the-united-states-as-an-ally.html" target="_blank" rel="noopener">Between loyalty and subordination: 2026, the year that Colombia once again looked to the United States as an ally</a></h3>
+  <p class="excerpt">President Abelardo de la Espriella has strengthened his ties with Donald Trump, in order to push his security, trade, and foreign policy agenda at a time when the Republican looks vulnerable</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/international/2027-01-01/between-loyalty-and-subordination-2026-the-year-that-colombia-once-again-looked-to-the-united-states-as-an-ally.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/europe/pope-peace-day-homily.html" target="_blank" rel="noopener">As Conflicts Rage Globally, Pope Leo XIV Appeals for Peace</a></h3>
+  <p class="excerpt">The pope celebrated the new year with a call for harmony in a world he described as too often focused on “the worship of power.”</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/europe/pope-peace-day-homily.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">What the global economy will look like in 2027, the year of reckoning for artificial intelligence</a></h3>
+  <p class="excerpt">Experts predict another year of global growth but warn of financial imbalances. AI must become an economic engine not only through the investment it generates, but also through its impact on productivity</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups" target="_blank" rel="noopener">DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups</a></h3>
+  <p class="excerpt">Agreement covers areas of country’s east where conflict has made it harder to contain deadly outbreak of EbolaThe Democratic Republic of the Congo government and rebel groups have agreed to a one-month ceasefire in the country’s east, where conflict has made it harder to contain an outbreak of Ebola.The ceasefire, described as a “humanitarian pause”, between the government and the Front for the Refoundation of the Nation (FRN), a rebel alliance, came into force late on Thursday and covers areas of North Kivu and South Kivu provinces. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:45 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html" target="_blank" rel="noopener">Attacks Bring War Home to Saudi Arabia’s Capital, Stirring Fear and Resolve</a></h3>
+  <p class="excerpt">Missile and drone attacks by the Houthi militia of Yemen have killed and wounded dozens of people in Riyadh, and left scars on towers. Life, by necessity, goes on.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:08 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-intelligence">
+  <div class="section-head">
+    <h2>Intelligence &amp; Espionage</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a></h3>
+  <p class="excerpt">The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">Israeli Strikes Kill 14 People in Gaza, Health Officials Say</a></h3>
+  <p class="excerpt">The death toll was one of the highest since Prime Minister Gadi Eisenkot assumed office last month. The Israeli military said it had carried out attacks targeting militants.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:39 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html" target="_blank" rel="noopener">Trump Chooses E.P.A. Administrator Lee Zeldin as Acting Ambassador to the U.N.</a></h3>
+  <p class="excerpt">In a social media post, President Trump said that Mr. Zeldin would begin serving immediately in his new role. He will continue to lead the E.P.A.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.theguardian.com/us-news/2026/dec/31/trump-lee-zeldin-united-nations" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:51 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html" target="_blank" rel="noopener">Deadly Avalanche Smothers Village in Kashmir, With Scores Feared Dead</a></h3>
+  <p class="excerpt">At least 34 people were killed and dozens more possibly trapped after an avalanche struck a remote Himalayan community.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 20:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/rescue-efforts-avalanche-gund-gul-sheikh-kashmir" target="_blank" rel="noopener">Deep snow hampers rescue efforts at avalanche-hit Kashmir village</a></h3>
+  <p class="excerpt">At least 65 people killed by avalanche that ​buried Gund Gul Sheikh, with 13 others believed trappedDeep snow and freezing temperatures are hampering rescue efforts in ⁠a remote avalanche-hit village in Indian-administered Kashmir, an army official has said.At least 65 people have been ⁠killed by the avalanche that ​buried Gund Gul Sheikh village, in the Gurez valley in the Himalayas, the federal minister, Jitendra Singh, said on Thursday. The disaster was reported three days after it occurred when survivors managed to reach a network signal and call ⁠for help. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2027/jan/01/rescue-efforts-avalanche-gund-gul-sheikh-kashmir" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:52 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">What the global economy will look like in 2027, the year of reckoning for artificial intelligence</a></h3>
+  <p class="excerpt">Experts predict another year of global growth but warn of financial imbalances. AI must become an economic engine not only through the investment it generates, but also through its impact on productivity</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/business/congress-social-security-benefits.html" target="_blank" rel="noopener">The Coming Collision Between Congress’s Wish List and Social Security</a></h3>
+  <p class="excerpt">Incoming Democrats have lots of ambitious ideas for expanding health care. Enacting them will be tough without squeezing the elderly.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/business/congress-social-security-benefits.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html" target="_blank" rel="noopener">From Manicures to Munitions: Ukraine’s Drone Makers Find a Hidden Weapon</a></h3>
+  <p class="excerpt">Ukraine’s booming defense industry has been looking to recruit more women. Beauticians with their fine motor skills, it turns out, provide a great talent pool.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website" target="_blank" rel="noopener">Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website</a></h3>
+  <p class="excerpt">Hackers accessed 4,300 Australian and New Zealand customers’ details, as sleepwear brand Peter Alexander also notifies customers of website breachGet our breaking news email, free app or daily news podcastChemist Warehouse has revealed that about 4,300 customers in Australia and New Zealand have had their personal information illegally accessed in a data breach.In a statement to Guardian Australia, a spokesperson said the attack affected “a small subset of Chemist Warehouse’s online records”. Those records contained data about “potentially fraudulent declined online payment attempts”, customer</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 06:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/db1fcb3c-c373-4a75-8dc1-585df36610e9?syn-25a6b1a6=1" target="_blank" rel="noopener">Robotaxis to arrive in London in 2027</a></h3>
+  <p class="excerpt">Long-awaited Transport for London guidance will pave the way for commercial driverless services early in the new year</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/db1fcb3c-c373-4a75-8dc1-585df36610e9?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy" target="_blank" rel="noopener">Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027</a></h3>
+  <p class="excerpt">The consensus is optimistic, but some believe a belligerent White House and uncertainty over AI could mean a painful crash for the global economyThe coming year will bring steady global growth, disinflation and a soft landing for the AI boom in the US. As the global economy remains relatively resilient, central banks will raise interest rates further and stock markets will climb as corporate profits rise.This is the consensus view from financial experts. But it may not be that simple. After all, as Charles-Henry Monchau, the chief investment officer of Syz Group, points out: “A year ago, few f</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/51a1277d-bdf7-4604-a83d-5680abcfea41?syn-25a6b1a6=1" target="_blank" rel="noopener">Switzerland’s surplus bankers: unemployment in sector hits record high</a></h3>
+  <p class="excerpt">Collapse of Credit Suisse and adoption of AI reshape jobs market in one of world’s leading financial centres</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/51a1277d-bdf7-4604-a83d-5680abcfea41?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-military">
+  <div class="section-head">
+    <h2>Military &amp; Defense</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">Israeli Strikes Kill 14 People in Gaza, Health Officials Say</a></h3>
+  <p class="excerpt">The death toll was one of the highest since Prime Minister Gadi Eisenkot assumed office last month. The Israeli military said it had carried out attacks targeting militants.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:39 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/world/new-years-2027-celebrations-photos.html" target="_blank" rel="noopener">New Year’s 2027: Celebrations Around the World</a></h3>
+  <p class="excerpt">See how people across the globe ushered in the new year.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/new-years-2027-celebrations-photos.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 08:55 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver" target="_blank" rel="noopener">Kiefer Sutherland charged with three misdemeanors after alleged assault of Uber driver</a></h3>
+  <p class="excerpt">Actor known for role in TV show 24 charged with assault, battery and criminal threats against Rafael Manvelyan, previously claiming he acted in self-defenseKiefer Sutherland has been charged with three misdemeanors and could face jail time after he allegedly assaulted a ride-share driver in Los Angeles almost a year ago.On Wednesday, the LA city attorney charged the 60-year-old actor with one misdemeanor count each of criminal threats, battery and assault likely to produce great bodily injury. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+      <a href="https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:16 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html" target="_blank" rel="noopener">Al Jazeera Journalist Killed in Strikes on Sudan Hotel</a></h3>
+  <p class="excerpt">Eltayib Hassan, a cameraman, was among three civilians killed in drone strikes, as clashes between Sudan and Ethiopia risk a wider conflict between the two countries.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 19:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’</a></h3>
+  <p class="excerpt">Former president gives first message since US strikes, as Donald Trump predicts Castros will leave islandRaúl Castro has expressed confidence that Cubans can “overcome all obstacles” in his first public statement since the US military strikes on Havana.The former president said in a new year message published by state media on Friday that a population “united by duty and principles” could move forward and make 2027 a good year. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">Nuclear plant could be built in south Wales without UK government signoff</a></h3>
+  <p class="excerpt">Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concernsA “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US company Last Energy. Last year it began the first new UK licence process for nuclear energy production on a new site, rather than an existing site such a</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2027-01-01/cuba-marks-68-years-of-the-revolution-under-heavy-security-with-trumps-threat-looming-and-uncertainty-running-high.html" target="_blank" rel="noopener">Cuba marks 68 years of the Revolution under heavy security, with Trump’s threat looming and uncertainty running high</a></h3>
+  <p class="excerpt">Military deployment in Havana after US bombing marks a grim end to the year, as fear mixes with frustration among residents of the island</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/international/2027-01-01/cuba-marks-68-years-of-the-revolution-under-heavy-security-with-trumps-threat-looming-and-uncertainty-running-high.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:09 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html" target="_blank" rel="noopener">Attacks Bring War Home to Saudi Arabia’s Capital, Stirring Fear and Resolve</a></h3>
+  <p class="excerpt">Missile and drone attacks by the Houthi militia of Yemen have killed and wounded dozens of people in Riyadh, and left scars on towers. Life, by necessity, goes on.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:08 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html" target="_blank" rel="noopener">From Manicures to Munitions: Ukraine’s Drone Makers Find a Hidden Weapon</a></h3>
+  <p class="excerpt">Ukraine’s booming defense industry has been looking to recruit more women. Beauticians with their fine motor skills, it turns out, provide a great talent pool.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/8d3a855b-b053-4413-8759-54abc226d652?syn-25a6b1a6=1" target="_blank" rel="noopener">The cheap parts behind Cuba’s ‘very crude’ drone programme</a></h3>
+  <p class="excerpt">Experts question the scale of the threat cited by Donald Trump to justify US strikes on Havana</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/8d3a855b-b053-4413-8759-54abc226d652?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/348db46b-bfc7-4cfd-bcd9-645ad410cf29?syn-25a6b1a6=1" target="_blank" rel="noopener">Can AI defence hotshot Helsing keep up its impressive altitude?</a></h3>
+  <p class="excerpt">The European ‘neo prime’ looks expensive for a defence company, even for a maker of intelligent hardware</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/348db46b-bfc7-4cfd-bcd9-645ad410cf29?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">South Africans turn to drones to help tackle sky-high crime rate</a></h3>
+  <p class="excerpt">South Africa has one of the world&#39;s crime rates - now security firms are taking to the skies to try and curb it.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 00:38 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-technology">
+  <div class="section-head">
+    <h2>Technology</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london" target="_blank" rel="noopener">US school group that educates children using AI prepares to open London branch</a></h3>
+  <p class="excerpt">Alpha School in US dispenses with traditional teachers and uses screen-based learning with staff ‘guides’A US private school group that replaces teachers with motivational “guides” and boasts of educating children at double speed using AI-powered apps is preparing to open a London branch in 2027.Alpha School, which relies on screen-based learning while charging US students up to £55,000 a year, has been wining and dining groups of prospective parents at upmarket London restaurants, while embarking on a hiring spree to staff its operation. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">What the global economy will look like in 2027, the year of reckoning for artificial intelligence</a></h3>
+  <p class="excerpt">Experts predict another year of global growth but warn of financial imbalances. AI must become an economic engine not only through the investment it generates, but also through its impact on productivity</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/470ddea8-5ff0-41c5-9807-4b1a2f30723d?syn-25a6b1a6=1" target="_blank" rel="noopener">AI giants must rapidly report safety breaches under US states’ new laws</a></h3>
+  <p class="excerpt">Legislation in New York and Illinois takes effect as incoming Congress looks to tighten regulations governing the industry</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/470ddea8-5ff0-41c5-9807-4b1a2f30723d?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/podcasts/hardfork-2027-predictions.html" target="_blank" rel="noopener">2026 Was Unpredictable. 2027 Will Be Impossible.</a></h3>
+  <p class="excerpt">“Predictions are always wrong. Reality is always so much crazier and more surprising and creative than anything that we could imagine.”</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/podcasts/hardfork-2027-predictions.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/5e1d8142-226a-4f84-bcd9-d4bc7c91a498?syn-25a6b1a6=1" target="_blank" rel="noopener">The promise of AI in 2027</a></h3>
+  <p class="excerpt">Frontier models are transforming science, if we can manage the risks</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/5e1d8142-226a-4f84-bcd9-d4bc7c91a498?syn-25a6b1a6=1" target="_blank" rel="noopener">FT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/asia/cambodia-scam-crypto-north-korea.html" target="_blank" rel="noopener">Cambodia Says It Arrested a North Korean Cyber Scammer</a></h3>
+  <p class="excerpt">North Korea has a vast network of cybercriminals operating around the world, but it is rare that any are caught by a foreign government.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/asia/cambodia-scam-crypto-north-korea.html" target="_blank" rel="noopener">NYT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/movies/ai-movies-tv-film-hollywood-directors-executives.html" target="_blank" rel="noopener">How AI is Changing Movies and TV, According to Christopher Nolan, the ‘South Park’ Creators and Others</a></h3>
+  <p class="excerpt">We asked filmmakers, stars and executives, including Christopher Nolan, Matt Stone and Trey Parker, and Brit Marling, about the changes overtaking their industry.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/movies/ai-movies-tv-film-hollywood-directors-executives.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/magazine/ai-brain-learning-thinking-research.html" target="_blank" rel="noopener">How A.I. Coaxes Us to Turn Our Brains Off</a></h3>
+  <p class="excerpt">The alarming consequences of offloading our cognitive tasks to machines.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/magazine/ai-brain-learning-thinking-research.html" target="_blank" rel="noopener">NYT Technology</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.dutchnews.nl/2027/01/rabobank-halts-new-savings-accounts-as-nibc-takes-site-offline/" target="_blank" rel="noopener">Rabobank halts new savings accounts as NIBC takes site offline</a></h3>
+  <p class="excerpt">Rabobank customers are temporarily unable to open, change or close a savings account because of the ongoing cyber threat to...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.dutchnews.nl/2027/01/rabobank-halts-new-savings-accounts-as-nibc-takes-site-offline/" target="_blank" rel="noopener">DutchNews.nl</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 09:56 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1" target="_blank" rel="noopener">China calls on AI developers to ‘control extreme risks’</a></h3>
+  <p class="excerpt">Beijing publishes draft of its first comprehensive law governing the technology</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 09:18 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website" target="_blank" rel="noopener">Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website</a></h3>
+  <p class="excerpt">Hackers accessed 4,300 Australian and New Zealand customers’ details, as sleepwear brand Peter Alexander also notifies customers of website breachGet our breaking news email, free app or daily news podcastChemist Warehouse has revealed that about 4,300 customers in Australia and New Zealand have had their personal information illegally accessed in a data breach.In a statement to Guardian Australia, a spokesperson said the attack affected “a small subset of Chemist Warehouse’s online records”. Those records contained data about “potentially fraudulent declined online payment attempts”, customer</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 06:58 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/be786d1e-2ac9-4f7f-a899-f5fbe545ae13?syn-25a6b1a6=1" target="_blank" rel="noopener">Big economies set to withstand AI jobs disruption in 2027, FT poll finds</a></h3>
+  <p class="excerpt">Survey shows economists believe younger workers are vulnerable, and a pullback in AI investment poses a risk to global growth</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/be786d1e-2ac9-4f7f-a899-f5fbe545ae13?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 05:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-economy">
+  <div class="section-head">
+    <h2>Economy &amp; Trade</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a></h3>
+  <p class="excerpt">The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">US auto suppliers seek a future beyond the car industry as Trump tariffs bite</a></h3>
+  <p class="excerpt">Rising costs and fears of weak demand undermine the president’s drive to revive manufacturing</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#39;Nothing imminent&#39; planned against Iran, Trump says after reports he was weighing strikes</a></h3>
+  <p class="excerpt">President Trump accuses Iran of &#34;misbehaving&#34; after Tehran said it was &#34;locked and loaded&#34; to confront any new aggression.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/5f3fc329-58a8-4fd6-bba2-ca1a603dd800" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 06:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump to hit Canadian cars with 35% tariff in escalation of trade war</a></h3>
+  <p class="excerpt">US president’s decision draws rebuke from Mark Carney and threatens to inflame affordability crisis</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html" target="_blank" rel="noopener">NYT Business</a>
+      <a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:19 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years</a></h3>
+  <p class="excerpt">The measure locks China, the world’s largest auto exporter, out of the U.S. market until at least 2042.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 10:33 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/eps/2027-01-01/unknow-yourself-the-exhausted-self-in-the-age-of-psychedelics.html" target="_blank" rel="noopener">‘Unknow yourself’: The exhausted self in the age of psychedelics</a></h3>
+  <p class="excerpt">In an era marked by ego inflation, the revival of psychedelic substances is offering scientific and cultural responses to the anxieties of modern life</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/eps/2027-01-01/unknow-yourself-the-exhausted-self-in-the-age-of-psychedelics.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:11 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">Nuclear plant could be built in south Wales without UK government signoff</a></h3>
+  <p class="excerpt">Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concernsA “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US company Last Energy. Last year it began the first new UK licence process for nuclear energy production on a new site, rather than an existing site such a</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2027-01-01/between-loyalty-and-subordination-2026-the-year-that-colombia-once-again-looked-to-the-united-states-as-an-ally.html" target="_blank" rel="noopener">Between loyalty and subordination: 2026, the year that Colombia once again looked to the United States as an ally</a></h3>
+  <p class="excerpt">President Abelardo de la Espriella has strengthened his ties with Donald Trump, in order to push his security, trade, and foreign policy agenda at a time when the Republican looks vulnerable</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/international/2027-01-01/between-loyalty-and-subordination-2026-the-year-that-colombia-once-again-looked-to-the-united-states-as-an-ally.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:41 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london" target="_blank" rel="noopener">US school group that educates children using AI prepares to open London branch</a></h3>
+  <p class="excerpt">Alpha School in US dispenses with traditional teachers and uses screen-based learning with staff ‘guides’A US private school group that replaces teachers with motivational “guides” and boasts of educating children at double speed using AI-powered apps is preparing to open a London branch in 2027.Alpha School, which relies on screen-based learning while charging US students up to £55,000 a year, has been wining and dining groups of prospective parents at upmarket London restaurants, while embarking on a hiring spree to staff its operation. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 12:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">What the global economy will look like in 2027, the year of reckoning for artificial intelligence</a></h3>
+  <p class="excerpt">Experts predict another year of global growth but warn of financial imbalances. AI must become an economic engine not only through the investment it generates, but also through its impact on productivity</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/economy-and-business/2027-01-01/what-the-global-economy-will-look-like-in-2027-the-year-of-reckoning-for-artificial-intelligence.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:17 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Energy bills rise for millions as price cap jumps by 26%</a></h3>
+  <p class="excerpt">Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC UK</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:43 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/business/economy/somalia-trump-remittances-ban.html" target="_blank" rel="noopener">Trump’s Ban on Payments to Somalia May Backfire</a></h3>
+  <p class="excerpt">Squelching legal channels only drives money transfers underground, potentially strengthening terrorist groups rather than weakening them, aid experts say.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/business/economy/somalia-trump-remittances-ban.html" target="_blank" rel="noopener">NYT Business</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 10:02 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <section class="topic" id="sec-politics">
+  <div class="section-head">
+    <h2>Politics &amp; Diplomacy</h2>
+    <span class="count">12 stories</span>
+  </div>
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">Iran to Host Talks With Regional Powers as Trump Weighs Strikes</a></h3>
+  <p class="excerpt">The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:31 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">US auto suppliers seek a future beyond the car industry as Trump tariffs bite</a></h3>
+  <p class="excerpt">Rising costs and fears of weak demand undermine the president’s drive to revive manufacturing</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 11:00 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">Israeli Strikes Kill 14 People in Gaza, Health Officials Say</a></h3>
+  <p class="excerpt">The death toll was one of the highest since Prime Minister Gadi Eisenkot assumed office last month. The Israeli military said it had carried out attacks targeting militants.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:39 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/world/new-years-2027-celebrations-photos.html" target="_blank" rel="noopener">New Year’s 2027: Celebrations Around the World</a></h3>
+  <p class="excerpt">See how people across the globe ushered in the new year.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/new-years-2027-celebrations-photos.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 08:55 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#39;Nothing imminent&#39; planned against Iran, Trump says after reports he was weighing strikes</a></h3>
+  <p class="excerpt">President Trump accuses Iran of &#34;misbehaving&#34; after Tehran said it was &#34;locked and loaded&#34; to confront any new aggression.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.ft.com/content/5f3fc329-58a8-4fd6-bba2-ca1a603dd800" target="_blank" rel="noopener">FT World</a>
+      <a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 06:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html" target="_blank" rel="noopener">Trump Chooses E.P.A. Administrator Lee Zeldin as Acting Ambassador to the U.N.</a></h3>
+  <p class="excerpt">In a social media post, President Trump said that Mr. Zeldin would begin serving immediately in his new role. He will continue to lead the E.P.A.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html" target="_blank" rel="noopener">NYT Politics</a>
+      <a href="https://www.theguardian.com/us-news/2026/dec/31/trump-lee-zeldin-united-nations" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:51 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump to hit Canadian cars with 35% tariff in escalation of trade war</a></h3>
+  <p class="excerpt">US president’s decision draws rebuke from Mark Carney and threatens to inflame affordability crisis</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html" target="_blank" rel="noopener">NYT Business</a>
+      <a href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">FT World</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 03:19 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html" target="_blank" rel="noopener">Deadly Avalanche Smothers Village in Kashmir, With Scores Feared Dead</a></h3>
+  <p class="excerpt">At least 34 people were killed and dozens more possibly trapped after an avalanche struck a remote Himalayan community.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html" target="_blank" rel="noopener">NYT World</a>
+      <a href="https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Dec 31, 20:02 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’</a></h3>
+  <p class="excerpt">Former president gives first message since US strikes, as Donald Trump predicts Castros will leave islandRaúl Castro has expressed confidence that Cubans can “overcome all obstacles” in his first public statement since the US military strikes on Havana.The former president said in a new year message published by state media on Friday that a population “united by duty and principles” could move forward and make 2027 a good year. Continue reading...</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:24 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://english.elpais.com/international/2027-01-01/maduro-was-set-to-remove-delcy-rodriguez-two-days-after-the-attack-that-ousted-him.html" target="_blank" rel="noopener">Maduro was set to remove Delcy Rodríguez two days after the attack that ousted him</a></h3>
+  <p class="excerpt">The now-interim president had been considering resigning. The US raid on Caracas on January 3 derailed the autocrat’s plans</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://english.elpais.com/international/2027-01-01/maduro-was-set-to-remove-delcy-rodriguez-two-days-after-the-attack-that-ousted-him.html" target="_blank" rel="noopener">El País (English)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:13 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.nytimes.com/2027/01/01/us/politics/sherrod-brown-transgender-issues-campaign.html" target="_blank" rel="noopener">How One Democrat Overcame Attacks on Transgender Issues</a></h3>
+  <p class="excerpt">In 2024, Sherrod Brown of Ohio lost his Senate seat amid a barrage of ads assailing his support for trans rights. In 2026, he found a new approach.</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.nytimes.com/2027/01/01/us/politics/sherrod-brown-transgender-issues-campaign.html" target="_blank" rel="noopener">NYT Politics</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:06 UTC</span>
+  </div>
+</article>
+
+  <article class="card">
+  <h3><a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">Nuclear plant could be built in south Wales without UK government signoff</a></h3>
+  <p class="excerpt">Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concernsA “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US company Last Energy. Last year it began the first new UK licence process for nuclear energy production on a new site, rather than an existing site such a</p>
+  <div class="meta">
+    <span class="badge wire">Wire</span>
+    <span class="sources">
+      <a href="https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff" target="_blank" rel="noopener">The Guardian (World)</a>
+    </span>
+    <span style="color:var(--muted)">· Jan 01, 13:00 UTC</span>
+  </div>
+</article>
+
+</section>
+
+  <footer class="foot">
+    Generated 2027-01-01 13:51 UTC ·
+    Aggregated from reliable sources (NYT, Foreign Affairs, FT, official government sites).
+    Headlines &amp; excerpts link to originals; no paywalled full text is reproduced.
+  </footer>
+</main>
+</body>
+</html>
